@@ -1,5 +1,8 @@
 # MetaTrader MCP server and API for MT4 and MT5
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [![MCP Server](https://img.shields.io/badge/MCP-Server-blue.svg)](https://tickwire.io/metatrader-mcp-server/) [![MetaTrader 4 & 5](https://img.shields.io/badge/MetaTrader-MT4%20%7C%20MT5-green.svg)](https://tickwire.io) [![Hosted API](https://img.shields.io/badge/Hosted-Cloud%20API-orange.svg)](https://tickwire.io)
+
+
 Connect Claude, ChatGPT, Cursor, VS Code or your own trading bot to a
 **MetaTrader 4 or MetaTrader 5** account. [Tickwire](https://tickwire.io) runs a
 real MetaTrader terminal for each account in the cloud and gives you one API
