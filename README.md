@@ -233,6 +233,39 @@ accounts the agent may use. Start read-only on a demo account. Python 3.11 or
 newer is required. The package is a thin client of the same guarded Tickwire
 agent API; it never talks to terminals directly.
 
+## MCP tools
+
+The hosted server exposes the same account, market, trading, and audit surface
+to every MCP client. Create keys read-only first; `place_order`,
+`modify_position`, `close_position`, `modify_order`, and `cancel_order` should
+only be exposed when you deliberately want that agent to trade.
+
+| Tool | What it does |
+| --- | --- |
+| `list_accounts` | Lists accounts this key may use: id, platform, server, login and status. |
+| `get_agent_permissions` | Shows the read-only flag, kill switches, account scope and order-review hooks. |
+| `get_account_health` | Reports `connected`, `disconnected` or `unknown`, with evidence. |
+| `get_account_info` | Reads balance, equity, margin, free margin, leverage and currency. |
+| `get_account_snapshot` | Reads account info, positions, orders, health and broker time together. |
+| `get_positions` | Lists open positions. |
+| `get_orders` | Lists pending orders. |
+| `get_quote` | Reads bid and ask with their timestamps. |
+| `get_symbol_spec` | Reads volume limits, digits and contract size. |
+| `get_candles` | Reads historical and live OHLCV candles for a symbol and timeframe. |
+| `get_history` | Reads deals in a window: 24 hours by default, at most 31 days. |
+| `place_order` | Places market, limit, stop and stop-limit orders with absolute stop loss and take profit. |
+| `modify_position` | Changes a position's stop loss or take profit. |
+| `close_position` | Closes a position in full or in part. |
+| `modify_order` | Changes a pending order. |
+| `cancel_order` | Cancels a pending order. |
+| `get_trade_status` | Reads what happened to a trade by its idempotency key. |
+| `get_audit_log` | Reads the agent's own audit trail. |
+| `search_tickwire_docs` | Searches the public Tickwire docs and API reference. |
+
+Order placement uses idempotency keys. If an outcome cannot be confirmed, the API says
+`unknown` instead of pretending success, and the agent can inspect it with
+`get_trade_status` before deciding what to do next.
+
 ## Try the API in two minutes (free sandbox)
 
 The sandbox gives you simulated MT4 and MT5 accounts that answer the real API.
