@@ -25,15 +25,22 @@ https://api.tickwire.io/mcp
 - Free sandbox: https://tickwire.io/docs/sandbox/
 - Pricing: https://tickwire.io/pricing/ (7-day free trial, then from $12 per account a month)
 
+## Glama MCP listing
+
+Tickwire is listed on Glama as an ownership-verified hosted MCP server:
+[Tickwire for MetaTrader 4 and 5](https://glama.ai/mcp/connectors/io.tickwire/metatrader).
+The listing shows the live tools, health status, transport, and Glama's quality review, so users and AI-tooling directories can inspect the server before connecting.
+
 ## What an AI agent can do
 
 | Look | Trade (only with "Look and trade") |
 | --- | --- |
-| `list_accounts`, `get_agent_permissions`, `get_account_health` | `place_order` |
-| `get_account_info`, `get_account_snapshot` | `modify_position`, `close_position` |
-| `get_positions`, `get_orders`, `get_history` | `modify_order`, `cancel_order` |
-| `get_quote`, `get_symbol_spec`, `get_candles` | `get_trade_status` |
-| `get_audit_log`, `search_tickwire_docs` | |
+| `list_accounts`, `get_agent_permissions`, `get_portfolio` | `place_order` |
+| `get_account_health`, `get_account_info`, `get_account_snapshot` | `modify_position`, `close_position` |
+| `get_positions`, `get_all_positions`, `get_orders` | `modify_order`, `cancel_order` |
+| `get_quote`, `get_quotes`, `search_symbols`, `get_symbol_spec` | |
+| `get_candles`, `get_history`, `get_history_stats` | |
+| `get_trade_status`, `get_audit_log`, `search_tickwire_docs` | |
 
 Every tool is marked read-only or not, so your AI app can ask you before it
 changes anything.
@@ -244,15 +251,20 @@ only be exposed when you deliberately want that agent to trade.
 | --- | --- |
 | `list_accounts` | Lists accounts this key may use: id, platform, server, login and status. |
 | `get_agent_permissions` | Shows the read-only flag, kill switches, account scope and order-review hooks. |
+| `get_portfolio` | Summarizes every accessible account, with totals by currency, health and open-position counts. |
 | `get_account_health` | Reports `connected`, `disconnected` or `unknown`, with evidence. |
 | `get_account_info` | Reads balance, equity, margin, free margin, leverage and currency. |
 | `get_account_snapshot` | Reads account info, positions, orders, health and broker time together. |
-| `get_positions` | Lists open positions. |
+| `get_positions` | Lists open positions on one account. |
+| `get_all_positions` | Lists open positions across every account this key may use. |
 | `get_orders` | Lists pending orders. |
-| `get_quote` | Reads bid and ask with their timestamps. |
+| `get_quote` | Reads bid and ask for one symbol with their timestamps. |
+| `get_quotes` | Reads bid and ask for up to 20 symbols in one call. |
+| `search_symbols` | Finds broker symbol names by keyword or asset alias, such as gold, oil, EUR or US30. |
 | `get_symbol_spec` | Reads volume limits, digits and contract size. |
 | `get_candles` | Reads historical and live OHLCV candles for a symbol and timeframe. |
 | `get_history` | Reads deals in a window: 24 hours by default, at most 31 days. |
+| `get_history_stats` | Computes truthful closed-trade statistics, including net profit, win rate, volume and symbol breakdowns. |
 | `place_order` | Places market, limit, stop and stop-limit orders with absolute stop loss and take profit. |
 | `modify_position` | Changes a position's stop loss or take profit. |
 | `close_position` | Closes a position in full or in part. |
@@ -271,8 +283,11 @@ Order placement uses idempotency keys. If an outcome cannot be confirmed, the AP
 Read-only examples, safe for a `Look only` key on a demo account:
 
 - "List my connected MT4 and MT5 accounts and warn me about any disconnected terminal."
-- "Show open positions and pending orders, then group them by symbol."
+- "Show my portfolio totals by currency and flag accounts with open positions."
+- "Show open positions across all accounts, then group them by symbol."
+- "Find the broker symbol for gold, read its specification, then show the current quote."
 - "Read the latest 100 EURUSD M15 candles and summarize the recent range."
+- "Compute closed-trade statistics for the last 24 hours without making any profit promises."
 - "Check whether spread, stale quotes, or terminal health make trading unsafe right now."
 - "Search the Tickwire docs for how broker server time is labelled."
 
