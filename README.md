@@ -266,6 +266,26 @@ Order placement uses idempotency keys. If an outcome cannot be confirmed, the AP
 `unknown` instead of pretending success, and the agent can inspect it with
 `get_trade_status` before deciding what to do next.
 
+## Example prompts for an AI trading agent
+
+Read-only examples, safe for a `Look only` key on a demo account:
+
+- "List my connected MT4 and MT5 accounts and warn me about any disconnected terminal."
+- "Show open positions and pending orders, then group them by symbol."
+- "Read the latest 100 EURUSD M15 candles and summarize the recent range."
+- "Check whether spread, stale quotes, or terminal health make trading unsafe right now."
+- "Search the Tickwire docs for how broker server time is labelled."
+
+Trading examples require a deliberate `Look and trade` key. Start on demo:
+
+- "Buy 0.01 EURUSD on the demo account with the stop loss and take profit I provide. Use a fresh idempotency key and tell me the exact outcome."
+- "Move the stop loss on position 123456 only after showing me the position first."
+- "Close half of position 123456. If the outcome is unknown, inspect the trade status and positions before doing anything else."
+- "Show every order your key sent today, with the actor, reason and final outcome."
+
+A well-configured agent should ask before trading, never retry an `unknown` order
+blindly, and use `get_trade_status`, positions and the audit log to verify what happened.
+
 ## Try the API in two minutes (free sandbox)
 
 The sandbox gives you simulated MT4 and MT5 accounts that answer the real API.
@@ -339,6 +359,14 @@ account id for yours. The paths, fields and outcomes stay the same. Your broker
 password is write-only: it is never returned or logged.
 
 ## FAQ
+
+**Can ChatGPT, Claude, Gemini or Codex trade MT4 or MT5?** They can read account
+and market data with a `Look only` key or OAuth grant. They can trade only when you
+deliberately choose `Look and trade` and expose trading tools. Start on a demo account.
+
+**Can I use MetaTrader on Mac without a VPS?** Yes. Tickwire runs the
+MetaTrader terminal in its cloud. Your Mac, Linux machine, browser, or AI app talks to
+Tickwire through MCP, REST or WebSocket.
 
 **Do I need Windows?** No. The terminals run in Tickwire's cloud. Your code or
 AI app can run anywhere.
