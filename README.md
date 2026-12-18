@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [![MCP Server](https://img.shields.io/badge/MCP-Server-blue.svg)](https://tickwire.io/metatrader-mcp-server/) [![MetaTrader 4 & 5](https://img.shields.io/badge/MetaTrader-MT4%20%7C%20MT5-green.svg)](https://tickwire.io) [![Hosted API](https://img.shields.io/badge/Hosted-Cloud%20API-orange.svg)](https://tickwire.io)
 
 
-Connect Claude, ChatGPT, Cursor, VS Code or your own trading bot to a
+Connect Claude, ChatGPT, Gemini, Codex, Cursor, VS Code or your own trading bot to a
 **MetaTrader 4 or MetaTrader 5** account. [Tickwire](https://tickwire.io) runs a
 real MetaTrader terminal for each account in the cloud and gives you one API
 for both platforms: a hosted **MCP server**, a **REST API** and a **WebSocket**
@@ -89,6 +89,75 @@ Then type `/mcp`, choose tickwire and sign in. With an agent key instead, see
 5. In a new chat, open the **+** menu, choose **Developer mode** and select Tickwire.
 
 These steps follow OpenAI's documentation.
+
+### Gemini CLI
+
+Gemini CLI supports remote MCP servers over Streamable HTTP. For the interactive OAuth path, put this in `~/.gemini/settings.json` and sign in when Gemini CLI asks:
+
+```json
+{
+  "mcpServers": {
+    "tickwire": {
+      "httpUrl": "https://api.tickwire.io/mcp"
+    }
+  }
+}
+```
+
+For a headless or repeatable setup, use a scoped read-only Tickwire agent key. Start with read tools only:
+
+```json
+{
+  "mcpServers": {
+    "tickwire": {
+      "httpUrl": "https://api.tickwire.io/mcp",
+      "headers": {
+        "Authorization": "Bearer twag_your_agent_key"
+      },
+      "includeTools": [
+        "list_accounts",
+        "get_account_health",
+        "get_account_info",
+        "get_positions",
+        "get_orders",
+        "get_quote",
+        "get_candles"
+      ]
+    }
+  }
+}
+```
+
+Google documents the current Gemini CLI MCP options in its [MCP server documentation](https://google-gemini.github.io/gemini-cli/docs/tools/mcp-server.html).
+
+### OpenAI Codex
+
+Codex CLI, the Codex IDE extension and the ChatGPT desktop MCP host can use the same remote MCP server. Put this in `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.tickwire]
+url = "https://api.tickwire.io/mcp"
+bearer_token_env_var = "TW_AGENT_KEY_TICKWIRE"
+enabled_tools = [
+  "list_accounts",
+  "get_agent_permissions",
+  "get_account_health",
+  "get_account_info",
+  "get_positions",
+  "get_orders",
+  "get_quote",
+  "get_candles",
+]
+default_tools_approval_mode = "prompt"
+```
+
+Then export a scoped read-only agent key in the shell that starts Codex:
+
+```sh
+export TW_AGENT_KEY_TICKWIRE='twag_your_agent_key'
+```
+
+The key value stays in the shell environment, not in the TOML file. Use OAuth instead when an interactive sign-in is easier. OpenAI documents the current Codex MCP configuration in the [Codex MCP documentation](https://developers.openai.com/codex/mcp/).
 
 ### Cursor
 
