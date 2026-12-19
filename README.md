@@ -36,6 +36,7 @@ https://api.tickwire.io/mcp
 - [Copy trading software cost guide](https://mentor.tickwire.io/copy-trading-software-cost): compare flat plans, per-account seats, setup fees, and revenue share.
 - [Copy trading profit split calculator](https://mentor.tickwire.io/copy-trading-profit-split-calculator): model high-water mark performance fees, loss recovery, valuation conventions, and net ending capital.
 - [Copy trading risk calculator](https://mentor.tickwire.io/copy-trading-risk-calculator): model one copied losing trade across follower accounts, pip values, equity impact, and daily or drawdown rule room.
+- [Prop firm risk per trade calculator](https://mentor.tickwire.io/prop-firm-risk-per-trade-calculator): compare daily-room and losing-streak ceilings, convert them into broker-stepped units, and estimate streak probability.
 
 ## Technical guides
 
@@ -46,6 +47,7 @@ https://api.tickwire.io/mcp
 - [Prop firm copy trading rules matrix](docs/prop-firm-copy-trading-rules-matrix.md): FTMO, FundingPips, and The5ers own-account copying boundaries, platform compatibility, external-direction limits, and a pre-copy checklist.
 - [Copy trading profit split and high-water mark arithmetic](docs/copy-trading-profit-split-high-water-mark.md): gross-peak and net-equity conventions, loss recovery, no-high-water-mark comparison, evidence fields, and customer-facing term boundaries.
 - [MetaTrader copy trading correlated risk](docs/copy-trading-correlated-risk.md): follower-first loss arithmetic, pip-value assumptions, daily and drawdown room, floor states, evidence fields, and execution boundaries.
+- [Prop firm risk per trade and losing streak arithmetic](docs/prop-firm-risk-per-trade.md): rule-room ceilings, exact broker-step rounding, decimal boundaries, no-run recurrence, copy-trading constraints, and an operational checklist.
 
 ## Glama MCP listing
 
