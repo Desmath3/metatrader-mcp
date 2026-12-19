@@ -9,7 +9,7 @@ stdio (``tickwire-mcp stdio``) or hosted over streamable HTTP
 """
 from __future__ import annotations
 
-__version__ = "0.1.0"          # before the imports below: api.py puts it in the User-Agent
+__version__ = "0.1.1"          # before the imports below: api.py puts it in the User-Agent
 
 from .server import build_server  # noqa: E402
 

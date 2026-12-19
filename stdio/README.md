@@ -1,5 +1,7 @@
 # tickwire-mcp
 
+<!-- mcp-name: io.tickwire/metatrader -->
+
 The Tickwire MCP server: MT4/MT5 trading tools for AI agents (Claude, Cursor,
 ChatGPT, Gemini, Codex, the OpenAI Agents SDK, or your own), with the safety
 built in. An agent uses its own **agent key** (`twag_…`), scoped to accounts

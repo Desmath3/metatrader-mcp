@@ -135,7 +135,7 @@ def build_server(api_factory: ApiFactory, *, keys: IdempotencyKeys | None = None
     for hosted HTTP)."""
     keys = keys or IdempotencyKeys(float(os.environ.get("TICKWIRE_MCP_IDEMPOTENCY_WINDOW_S", 60)))
     server = MCPServer(name=name, title="Tickwire (MT4/MT5)", instructions=INSTRUCTIONS,
-                       version="0.1.0")
+                       version="0.1.1")
     read = ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True,
                            open_world_hint=True)
     write = ToolAnnotations(read_only_hint=False, destructive_hint=True, idempotent_hint=True,
