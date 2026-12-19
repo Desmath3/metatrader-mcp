@@ -33,6 +33,7 @@ https://api.tickwire.io/mcp
 ## Technical guides
 
 - [Build a MetaTrader trade copier architecture](docs/copy-trading-architecture.md): sizing, symbol conversion, netting and hedging, idempotency, failure states, risk controls, and audit evidence.
+- [MetaTrader copy trading lot sizing formulas](docs/copy-trading-lot-sizing.md): fixed lot, multiplier, balance, equity, risk percent, contract conversion, broker limits, and worked examples.
 
 ## Glama MCP listing
 
