@@ -12,8 +12,9 @@ for both platforms: a hosted **MCP server**, a **REST API** and a **WebSocket**
 stream. It works with any broker that offers MetaTrader, from Mac, Linux or
 Windows. You don't need Windows, Wine or a VPS.
 
-This repo holds the connection settings and two small quickstarts. The server
-itself is hosted:
+This repo holds the connection settings, two small quickstarts, and the
+source of the optional local stdio MCP server in [`stdio/`](stdio/). The hosted
+server itself is:
 
 ```
 https://api.tickwire.io/mcp
@@ -30,6 +31,14 @@ https://api.tickwire.io/mcp
 Tickwire is listed on Glama as an ownership-verified hosted MCP server:
 [Tickwire for MetaTrader 4 and 5](https://glama.ai/mcp/connectors/io.tickwire/metatrader).
 The listing shows the live tools, health status, transport, and Glama's quality review, so users and AI-tooling directories can inspect the server before connecting.
+
+## Optional local stdio server
+
+Most apps can connect directly to the hosted streamable HTTP endpoint above.
+If an MCP client only runs local stdio servers, use the open-source
+[`tickwire-mcp`](stdio/) Python package. It runs locally, forwards calls to
+the Tickwire agent API with your scoped agent key, and exposes the same safety
+model. Install it with `uvx tickwire-mcp stdio` or `pip install tickwire-mcp`.
 
 ## What an AI agent can do
 

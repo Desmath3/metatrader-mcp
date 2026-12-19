@@ -1,0 +1,52 @@
+[project]
+name = "tickwire-mcp"
+version = "0.1.0"
+description = "Tickwire MCP server: the safe execution layer for AI trading agents on MT4/MT5 (scoped agent keys, kill switches, pre-trade hooks, idempotent orders, truthful outcomes)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "Tickwire", email = "hello@tickwire.io" }]
+keywords = ["mcp", "model-context-protocol", "metatrader", "mt4", "mt5", "trading", "ai-agents"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
+dependencies = [
+    # The official Model Context Protocol Python SDK (stdio + streamable HTTP).
+    "mcp==2.2.0",
+    "httpx>=0.27,<1",
+    "pydantic>=2.6,<3",
+    "uvicorn>=0.27,<1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+# The example guard service (examples/example_guard.py).
+examples = ["fastapi>=0.110"]
+
+[project.scripts]
+tickwire-mcp = "tickwire_mcp.__main__:main"
+
+[project.urls]
+Homepage = "https://tickwire.io/"
+Documentation = "https://tickwire.io/ai-agents/"
+Changelog = "https://tickwire.io/docs/changelog/"
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["tickwire_mcp*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
