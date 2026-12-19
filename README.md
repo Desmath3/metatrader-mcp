@@ -373,6 +373,16 @@ password and server; demo or live, your choice), and swap the sandbox key and
 account id for yours. The paths, fields and outcomes stay the same. Your broker
 password is write-only: it is never returned or logged.
 
+## Official MCP Registry metadata
+
+[`server.json`](server.json) is the publication metadata for the official MCP
+Registry. It declares the hosted streamable HTTP endpoint at
+`https://api.tickwire.io/mcp`, the documentation site, and this repository as
+the public configuration and quickstart source.
+
+The hosted service uses OAuth. Clients should use the authorization flow rather
+than a static API-key header where their MCP host supports it.
+
 ## FAQ
 
 **Can ChatGPT, Claude, Gemini or Codex trade MT4 or MT5?** They can read account
