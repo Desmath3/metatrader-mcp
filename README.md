@@ -30,6 +30,10 @@ https://api.tickwire.io/mcp
 
 [Tickwire Mentor](https://mentor.tickwire.io) uses Tickwire's cloud MetaTrader connectivity for white-label MT4 and MT5 copy trading portals for trading mentors, academies, and signal communities. Public launch is scheduled for 5 January 2027. Its [free copy trading tools](https://mentor.tickwire.io/copy-trading-tools) are already public and require no signup or broker connection.
 
+## Technical guides
+
+- [Build a MetaTrader trade copier architecture](docs/copy-trading-architecture.md): sizing, symbol conversion, netting and hedging, idempotency, failure states, risk controls, and audit evidence.
+
 ## Glama MCP listing
 
 Tickwire is listed on Glama as an ownership-verified hosted MCP server:
