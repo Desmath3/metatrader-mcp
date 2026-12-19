@@ -28,7 +28,12 @@ https://api.tickwire.io/mcp
 
 ## Built with Tickwire
 
-[Tickwire Mentor](https://mentor.tickwire.io) uses Tickwire's cloud MetaTrader connectivity for white-label MT4 and MT5 copy trading portals for trading mentors, academies, and signal communities. Public launch is scheduled for 5 January 2027. Its [free copy trading tools](https://mentor.tickwire.io/copy-trading-tools) are already public and require no signup or broker connection.
+[Tickwire Mentor](https://mentor.tickwire.io) uses Tickwire's cloud MetaTrader connectivity for white-label MT4 and MT5 copy trading portals for trading mentors, academies, and signal communities. Public launch is scheduled for 5 January 2027. Its [free copy trading tools](https://mentor.tickwire.io/copy-trading-tools) are already public and require no signup or broker connection:
+
+- [Copy trading lot size calculator](https://mentor.tickwire.io/copy-trading-position-sizing): compare fixed lot, multiplier, balance proportional, and risk percent sizing across three follower accounts.
+- [Copy trading slippage calculator](https://mentor.tickwire.io/copy-trading-slippage-calculator): estimate latency drag, spread difference, follower cost, and gross edge.
+- [Prop firm drawdown calculator](https://mentor.tickwire.io/prop-firm-drawdown-calculator): check daily, static, trailing, and end-of-day loss-rule room before copying trades.
+- [Copy trading software cost guide](https://mentor.tickwire.io/copy-trading-software-cost): compare flat plans, per-account seats, setup fees, and revenue share.
 
 ## Technical guides
 
