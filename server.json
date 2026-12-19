@@ -1,14 +1,52 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.tickwire/metatrader",
-  "title": "Tickwire MetaTrader MCP",
-  "description": "Read and trade MetaTrader 4 and 5 accounts over a hosted MCP server.",
+  "title": "Tickwire for MetaTrader 4 and 5",
+  "description": "Read and trade MT4 and MT5 accounts with scoped keys, idempotent orders, and audit logs.",
   "repository": {
     "url": "https://github.com/Desmath3/metatrader-mcp",
     "source": "github"
   },
   "websiteUrl": "https://tickwire.io/metatrader-mcp-server/",
-  "version": "1.0.0",
+  "version": "1.0.1",
+  "icons": [
+    {
+      "src": "https://tickwire.io/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": ["180x180"]
+    },
+    {
+      "src": "https://tickwire.io/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "tickwire-mcp",
+      "version": "0.1.1",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "TICKWIRE_AGENT_KEY",
+          "description": "Scoped Tickwire agent key for the accounts this MCP client may use.",
+          "isRequired": true,
+          "isSecret": true,
+          "placeholder": "twag_..."
+        },
+        {
+          "name": "TICKWIRE_API_URL",
+          "description": "Tickwire API base URL. The default is the production hosted API.",
+          "default": "https://api.tickwire.io"
+        }
+      ]
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",
