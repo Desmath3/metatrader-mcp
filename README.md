@@ -41,6 +41,7 @@ https://api.tickwire.io/mcp
 - [MetaTrader copy trading lot sizing formulas](docs/copy-trading-lot-sizing.md): fixed lot, multiplier, balance, equity, risk percent, contract conversion, broker limits, and worked examples.
 - [MetaTrader copy trading slippage measurement](docs/copy-trading-slippage-measurement.md): signed entry and exit formulas, pip and monetary conversion, spread handling, latency sensitivity, distributions, edge cases, and evidence fields.
 - [MetaTrader prop firm copy trading risk rules](docs/prop-firm-copy-trading-risk-rules.md): daily, static, trailing, and end-of-day loss floors, follower-room sizing, edge cases, evidence fields, and a pre-copy checklist.
+- [Prop firm copy trading rules matrix](docs/prop-firm-copy-trading-rules-matrix.md): FTMO, FundingPips, and The5ers own-account copying boundaries, platform compatibility, external-direction limits, and a pre-copy checklist.
 
 ## Glama MCP listing
 
