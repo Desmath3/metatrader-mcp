@@ -34,6 +34,7 @@ https://api.tickwire.io/mcp
 - [Copy trading slippage calculator](https://mentor.tickwire.io/copy-trading-slippage-calculator): estimate latency drag, spread difference, follower cost, and gross edge.
 - [Prop firm drawdown calculator](https://mentor.tickwire.io/prop-firm-drawdown-calculator): check daily, static, trailing, and end-of-day loss-rule room before copying trades.
 - [Copy trading software cost guide](https://mentor.tickwire.io/copy-trading-software-cost): compare flat plans, per-account seats, setup fees, and revenue share.
+- [Copy trading profit split calculator](https://mentor.tickwire.io/copy-trading-profit-split-calculator): model high-water mark performance fees, loss recovery, valuation conventions, and net ending capital.
 
 ## Technical guides
 
@@ -42,6 +43,7 @@ https://api.tickwire.io/mcp
 - [MetaTrader copy trading slippage measurement](docs/copy-trading-slippage-measurement.md): signed entry and exit formulas, pip and monetary conversion, spread handling, latency sensitivity, distributions, edge cases, and evidence fields.
 - [MetaTrader prop firm copy trading risk rules](docs/prop-firm-copy-trading-risk-rules.md): daily, static, trailing, and end-of-day loss floors, follower-room sizing, edge cases, evidence fields, and a pre-copy checklist.
 - [Prop firm copy trading rules matrix](docs/prop-firm-copy-trading-rules-matrix.md): FTMO, FundingPips, and The5ers own-account copying boundaries, platform compatibility, external-direction limits, and a pre-copy checklist.
+- [Copy trading profit split and high-water mark arithmetic](docs/copy-trading-profit-split-high-water-mark.md): gross-peak and net-equity conventions, loss recovery, no-high-water-mark comparison, evidence fields, and customer-facing term boundaries.
 
 ## Glama MCP listing
 
