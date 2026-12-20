@@ -1,6 +1,6 @@
 # Prop firm copy trading rules matrix for MetaTrader traders
 
-Checked against public firm documentation on 19 December 2026. Firm dashboards, written terms, and support answers are authoritative. This guide is independent educational material, not legal advice and not firm approval.
+Checked against public firm documentation on 20 December 2026. Firm dashboards, written terms, and support answers are authoritative. This guide is independent educational material, not legal advice and not firm approval.
 
 Copy trading has two separate questions:
 
@@ -21,6 +21,9 @@ A technically successful MT4 or MT5 copy does not prove rule permission. A writt
 | The5ers Hyper Growth | Own-account copying is allowed up to the published capital threshold | Once total managed capital reaches $500K across all programs and accounts, copying across accounts is no longer permitted | Only MT5 is a technical candidate for an MT4/MT5 copier |
 | The5ers Summer Plan | Own-account copying is explicitly allowed | The FAQ discusses Summer Plan accounts, not permission to copy other people | Only MT5 is a technical candidate for an MT4/MT5 copier |
 | The5ers Futures | Narrow own-account copying permission | Only eligible 25K and 50K accounts, up to $75,000 total size. No copying another trader and no letting another trader copy you | Futures uses BlackArrow, not MT4 or MT5 |
+| FundedNext CFD Challenge | Copying between one's own FundedNext Challenge Accounts is allowed up to $300,000 combined capital, with one master account | Copying involving a FundedNext Account is prohibited. Copying between different individuals is prohibited. External cloud copier services are not allowed. A VPS-based copier is permitted only between the trader's own Challenge accounts | MT4 and MT5 are possible CFD platforms, but the cloud-copier prohibition is decisive for hosted copier access |
+| FundedNext Stellar Instant | Copying is allowed only within Stellar Instant Accounts owned by the same individual | Copying across accounts belonging to different individuals is prohibited. Maximum active allocation is $20,000 and account merging is not allowed | MT4 or MT5 may be a technical candidate only after the exact platform, add-on, and connection method are verified |
+| FundedNext Futures | Own-trade copying within FundedNext is allowed, and copying between FundedNext and other prop firms can be allowed when all accounts are same-owner and exact-name verification matches | Group trading, signal services, coordination, and copying another person's account remain prohibited | Futures uses Tradovate, NinjaTrader, or TradingView, not MT4 or MT5 |
 
 ## FTMO: Futures and CFD products are different
 
@@ -46,6 +49,22 @@ The same policy prohibits:
 FundingPips' native copier documentation says external accounts can be Followers but cannot be Leads. It also documents balance-proportional, equity-proportional, and copy-as-is multiplier sizing. Symbol mapping can silently skip trades: if a Lead symbol has no matching row after mapping is configured, the trade does not open and no error or notification is shown.
 
 FundingPips also publishes IP, VPN, VPS, and device-use rules. It says VPN and VPS connections are not allowed while accessing a trading account. A hosted third-party copier normally connects from remote infrastructure, so copy permission alone does not answer the connection-method question. Ask for written confirmation of the exact arrangement.
+
+## FundedNext: CFD, Stellar Instant, and Futures are different rulebooks
+
+FundedNext does not have one copier answer. CFD Challenge accounts, Stellar Instant accounts, and FundedNext Futures use different public boundaries.
+
+For CFD Challenge accounts, FundedNext publicly allows copy trading between multiple Challenge Accounts owned by the same individual when total combined capital does not exceed $300,000. One account must be clearly designated as the master account. Copy trading involving a FundedNext Account and any other FundedNext Account or Challenge Account is prohibited, whether the accounts belong to the same individual or another entity. Copy trading between accounts owned by different individuals is also prohibited.
+
+The same CFD article says external cloud-based copy trading services such as Social Trader Tools, Traders Connect, or Duplikum are not allowed. It says a VPS-based trade copier is permitted only between the trader's own FundedNext Challenge Accounts. The separate VPN/VPS article adds its own constraints: VPS usage is not permitted on account sizes of $50,000 and above, VPS usage for manual trading is prohibited, sharing a VPS connection is prohibited, and accounts below $50,000 can use a VPS only under the published usage conditions. Those rules should be read together rather than treating one sentence as blanket approval.
+
+Stellar Instant has a narrower product exception. Its account guide says copy trading is allowed only within Stellar Instant Accounts owned by the same individual. Copying across accounts belonging to different individuals is prohibited. Stellar Instant also has a $20,000 maximum active allocation and does not allow account merging.
+
+FundedNext Futures uses a separate policy. It allows traders to copy their own trades between their own FundedNext Accounts. It also says copying between FundedNext and other prop firms can be allowed when the trader owns all accounts involved and FundedNext can verify that every account is registered under the exact same name. It permits copy tools for that own-trade use, including Tradovate copy functionality, NinjaTrader modules such as Replikanto, and third-party platforms. Group trading, coordinated trading, signal services, and copying another person's account remain prohibited.
+
+Do not transfer the CFD cloud-copier prohibition into Futures, and do not transfer the Futures third-party-tool permission into CFD accounts. Product classification comes before software selection.
+
+Platform fit is also separate. FundedNext's CFD platform answer names MetaTrader 4, MetaTrader 5, Match-Trader, and cTrader, with TradingView currently supported for analysis rather than execution. FundedNext Futures names Tradovate, NinjaTrader, and TradingView. An MT4/MT5 copier cannot connect to the Futures platform set, and MT4/MT5 technical compatibility does not override the CFD cloud-copier restriction.
 
 ## The5ers: own-account copying has program-specific exceptions
 
@@ -91,6 +110,7 @@ Useful public references:
 - [FTMO copy trading rules](https://mentor.tickwire.io/ftmo-copy-trading-rules)
 - [FundingPips copy trading rules](https://mentor.tickwire.io/fundingpips-copy-trading-rules)
 - [The5ers copy trading rules](https://mentor.tickwire.io/the5ers-copy-trading-rules)
+- [FundedNext copy trading rules](https://mentor.tickwire.io/fundednext-copy-trading-rules)
 - [Prop firm drawdown calculator](https://mentor.tickwire.io/prop-firm-drawdown-calculator)
 - [Copy trading lot size calculator](https://mentor.tickwire.io/copy-trading-position-sizing)
 
@@ -109,3 +129,9 @@ Useful public references:
 - [The5ers prohibited trading practices](https://www.the5ers.com/faqs/prohibited-trading-practices/)
 - [The5ers CFD platform answer](https://the5ers.com/faqs/which-trading-platform-do-you-use/)
 - [The5ers Futures platform answer](https://the5ers.com/futures-faqs/what-trading-platform-can-i-use-with-the5ers-futures/)
+- [FundedNext copy trading rule](https://help.fundednext.com/en/articles/8019805-what-is-the-copy-trading-rule-at-fundednext)
+- [FundedNext VPN and VPS answer](https://help.fundednext.com/en/articles/8223809-can-i-use-a-vpn-or-vps)
+- [FundedNext CFD platform answer](https://help.fundednext.com/en/articles/8019808-which-platforms-can-i-use-for-trading-at-fundednext)
+- [FundedNext Stellar Instant account guide](https://help.fundednext.com/en/articles/17253243-stellar-instant-account)
+- [FundedNext Futures copy and group trading policy](https://helpfutures.fundednext.com/en/articles/17230319-what-is-copy-group-trading-policy-at-fundednext-futures)
+- [FundedNext Futures platform answer](https://helpfutures.fundednext.com/en/articles/17225732-what-trading-platforms-does-fundednext-futures-offer)
