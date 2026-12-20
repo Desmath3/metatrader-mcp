@@ -27,6 +27,8 @@ A technically successful MT4 or MT5 copy does not prove rule permission. A writt
 | E8 Markets | Public wording is comparatively permissive for same-owner copying across SimFi Challenge, SimFi Performance, and personal accounts | Team copying, signal services, copying other people, cross-account hedging, multiple profiles, and allocation abuse remain prohibited. Broad tool permission should still be verified for hosted access | Only non-US Classic Markets on MT5 is a possible MT4/MT5 copier candidate. TradeLocker, Match Trader, cTrader, and E8 Terminal are outside MT4/MT5 scope |
 | AquaFunded | Public wording allows copying between AquaFunded accounts, between funded and evaluation accounts in either direction, and between AquaFunded and external accounts when the personal accounts are legally bound to the account holder | Allocation, merger, strategy, and trading-rule limits still apply. Hosted cloud access is not explicitly analyzed in the public copy answer | MT5 is the only possible MT4/MT5 copier candidate. AquaFunded publicly lists MatchTrader, TradeLocker, MT5, and cTrader, not MT4 |
 | FXIFY | Public wording allows copying between FXIFY accounts and from FXIFY accounts to other accounts in some setups | Instant Funding LITE and Instant Funding exclude copy trading. Inbound copying requires approval and a 30-day named statement. 2 Phase PRO cannot copy inbound but can be master. Copying a third party violates terms | Only non-US MT5 is a clear possible MT4/MT5 copier candidate. TradingView and DXtrade are outside MT4/MT5 scope. MT4 wording is inconsistent and must be verified |
+| Blue Guardian | Copying is publicly allowed only between accounts the trader legally owns. Futures wording explicitly allows third-party copier software for same-owner copying | Copying other traders, signal providers, trade groups, coordinated trading, and cross-account hedging are prohibited. CID device linkage, credential rules, and automation restrictions can make hosted cloud access uncertain | Only non-US CFD on MT5 is a possible MT4/MT5 copier candidate. Match Trader, US CFD, NinjaTrader, and Tradovate Futures are outside that fit |
+| Alpha Capital | Approved same-owner copying is permitted. External masters require ownership evidence, and Alpha-to-Alpha copying requires master and slave account numbers before copying | Copying groups or fellow traders is prohibited as group trading. Alpha Direct and Swap-free accounts are excluded. VPS use requires a static dedicated IP and prior notice | Only eligible non-US MT5 accounts are possible MT4/MT5 copier candidates. Copying is not possible on or from cTrader, DXtrade, or TradeLocker. US residents have no clear MT5 copier fit |
 
 ## FTMO: Futures and CFD products are different
 
@@ -107,6 +109,22 @@ Inbound copying is separate. FXIFY says copying into an FXIFY account requires a
 
 FXIFY's platform answer lists TradingView, MetaTrader 5, and DXtrade, and says MetaTrader is unavailable to US clients. Other public wording around Platform 4 is inconsistent enough that MT4 should be verified in the exact product and checkout rather than assumed. Only non-US MT5 is a clear possible MT4/MT5 copier candidate, and technical compatibility does not override program or approval rules.
 
+## Blue Guardian: ownership is clear, but CID and platform separation are decisive
+
+Blue Guardian publicly frames copy trading around legal ownership. Copying is allowed only between accounts the trader legally owns. Copying other traders, signal providers, or trade groups is prohibited, as are coordinated trading and cross-account hedging.
+
+The Futures wording is unusually explicit: third-party copier software may be used for same-owner copying. That does not transfer automatically to CFD accounts, and it does not eliminate device, credential, or automation restrictions. Blue Guardian's CID device linkage and account-access rules mean a shared hosted copier should not be assumed compliant without written confirmation.
+
+Platform fit is narrow. New CFD accounts may use MT5 or Match Trader, while US clients are limited to Match Trader. Futures uses NinjaTrader or Tradovate. Only a non-US Blue Guardian CFD account on MT5 is a possible MT4/MT5 copier candidate, and technical compatibility does not settle cloud-access permission.
+
+## Alpha Capital: approval, MT5, static IP, and US status are the decisive checks
+
+Alpha Capital publicly permits approved same-owner copying, but the workflow is evidence-led. External masters require ownership evidence. Alpha-to-Alpha copying requires master and slave account numbers before copying begins. Only one account can serve as master at a time.
+
+The platform boundary is unusually strict. Alpha says copy trading is not available on or from cTrader, DXtrade, or TradeLocker. Alpha Direct and Swap-free accounts are excluded. US residents can use DXtrade and TradeLocker only, so they have no clear MT5 copier fit.
+
+A VPN or VPS must use a static dedicated IP address and be disclosed to support before use. Shared hosted copier infrastructure should not be assumed compliant. EA pre-approval is also a separate question from copier approval, and fully automated systems that execute trades independently are prohibited.
+
 ## Operational checklist before connecting any copier
 
 Record these facts before copying:
@@ -142,6 +160,8 @@ Useful public references:
 - [E8 Markets copy trading rules](https://mentor.tickwire.io/e8-markets-copy-trading-rules)
 - [AquaFunded copy trading rules](https://mentor.tickwire.io/aquafunded-copy-trading-rules)
 - [FXIFY copy trading rules](https://mentor.tickwire.io/fxify-copy-trading-rules)
+- [Blue Guardian copy trading rules](https://mentor.tickwire.io/blue-guardian-copy-trading-rules)
+- [Alpha Capital copy trading rules](https://mentor.tickwire.io/alpha-capital-copy-trading-rules)
 - [Prop firm drawdown calculator](https://mentor.tickwire.io/prop-firm-drawdown-calculator)
 - [Copy trading lot size calculator](https://mentor.tickwire.io/copy-trading-position-sizing)
 
@@ -179,3 +199,10 @@ Useful public references:
 - [FXIFY 2 Phase PRO copy answer](https://fxify.com/faqs/all-faqs/two-phase-pro/2-phase-pro-can-i-copy-trade-from-my-other-fxify-accounts-or-external-accounts/)
 - [FXIFY 3 Phase account answer](https://intercom.help/fxify/en/articles/14835023-the-3-phase-account)
 - [FXIFY platform answer](https://fxify.com/faqs/all-faqs/what-platforms-can-i-use-to-trade-on/)
+- [Blue Guardian account rules, ownership, devices, and fair use](https://blueguardian.com/faq/articles/18426721-account-rules-ownership-devices-and-fair-use)
+- [Blue Guardian prohibited trading strategies](https://blueguardian.com/faq/articles/18426719-prohibited-trading-strategies)
+- [Blue Guardian trading platforms](https://blueguardian.com/faq/articles/18426740-trading-platforms)
+- [Alpha Capital copy trading answer](https://help.alphacapitalgroup.uk/en/articles/8786973-is-copy-trading-allowed)
+- [Alpha Capital platform answer](https://help.alphacapitalgroup.uk/en/articles/6933883-what-trading-platforms-are-available-for-use)
+- [Alpha Capital IP, VPN, and VPS answer](https://help.alphacapitalgroup.uk/en/articles/8420522-what-is-the-ip-rule-are-vpns-and-vpss-allowed)
+- [Alpha Capital EA answer](https://help.alphacapitalgroup.uk/en/articles/6934236-can-i-use-an-expert-advisor-ea)
