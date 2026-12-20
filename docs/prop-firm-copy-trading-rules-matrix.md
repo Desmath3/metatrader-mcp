@@ -216,6 +216,9 @@ Tickwire Mentor does not support cTrader, Match-Trader, TradingView, NinjaTrader
 Useful public references:
 
 - [General prop firm copier rules](https://mentor.tickwire.io/prop-firm-copy-trading)
+- [Prop firm copy trading rules comparison](https://mentor.tickwire.io/prop-firm-copy-trading-rules-comparison)
+- [Prop firms that allow MT5 copy trading](https://mentor.tickwire.io/prop-firms-that-allow-mt5-copy-trading)
+- [Prop firm trade copier guide](https://mentor.tickwire.io/prop-firm-trade-copier)
 - [FTMO copy trading rules](https://mentor.tickwire.io/ftmo-copy-trading-rules)
 - [FundingPips copy trading rules](https://mentor.tickwire.io/fundingpips-copy-trading-rules)
 - [The5ers copy trading rules](https://mentor.tickwire.io/the5ers-copy-trading-rules)
