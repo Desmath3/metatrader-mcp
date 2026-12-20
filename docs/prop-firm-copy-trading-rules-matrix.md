@@ -31,6 +31,8 @@ A technically successful MT4 or MT5 copy does not prove rule permission. A writt
 | Alpha Capital | Approved same-owner copying is permitted. External masters require ownership evidence, and Alpha-to-Alpha copying requires master and slave account numbers before copying | Copying groups or fellow traders is prohibited as group trading. Alpha Direct and Swap-free accounts are excluded. VPS use requires a static dedicated IP and prior notice | Only eligible non-US MT5 accounts are possible MT4/MT5 copier candidates. Copying is not possible on or from cTrader, DXtrade, or TradeLocker. US residents have no clear MT5 copier fit |
 | Goat Funded Trader | Manual own-account copying and the native GOAT Trade Copier are allowed between Goat evaluation and funded accounts in any direction | External accounts, other traders, signal providers, groups, third-party copiers, copy tools, and copier EAs are prohibited. Hosted, VPS, remote, or third-party cloud copiers are prohibited except the native copier | No third-party MT4/MT5 copier fit despite MT5 support. The native GOAT copier works across MT5, Match-Trader, and TradeLocker |
 | Maven Trading | Manual copying of the trader's own trades across the trader's own accounts is allowed, including manually repeated trades at other prop firms | Copying another individual is prohibited. Copier software, bots, EAs, and automated copying tools are prohibited even after a manual master trade. Opposite positions across accounts are prohibited as hedging | No third-party MT4/MT5 copier fit despite MT5 support. Maven requires manual execution on MT5 or Match Trader, and Match Trader is outside that fit |
+| FundingTraders | Copy software is allowed between own FundingTraders Pro accounts and from own external broker or firm accounts into FundingTraders Pro | Copying accounts owned by other traders and sharing signals are prohibited. Coordinated or mirrored trading across different owners is prohibited. EA permission is narrower than copier permission | MT5 is a possible MT4/MT5 copier candidate. TradeLocker is not supported |
+| BrightFunded | Copying is permissible across BrightFunded, evaluation-firm, and retail-brokerage accounts when every account is held by the same person | Copying relatives, friends, customers, other traders, signal groups, or managed accounts is prohibited. Similarity detection can trigger manual review. Third-party copier compatibility is not guaranteed | Eligible non-US and non-UAE MT5 is a possible MT4/MT5 copier candidate. DXTrade and cTrader are outside MT4/MT5 scope. MT5 is unavailable in the US or UAE |
 
 ## FTMO: Futures and CFD products are different
 
@@ -143,6 +145,22 @@ That manual permission does not extend to software. Maven prohibits copier softw
 
 Maven offers MT5 and Match Trader. MT5 is technically compatible with MT4/MT5 copier connectivity in isolation, but Maven's manual-only rule means there is no honest third-party automated copier fit. Match Trader is outside MT4/MT5 copier scope.
 
+## FundingTraders: copier software yes, but ownership and program scope matter
+
+FundingTraders publicly allows copy trading software between a trader's own FundingTraders Pro accounts. Its public answer also allows copying from the trader's own external broker or firm accounts into a FundingTraders Pro account. That is broader than firms whose permission is limited to internal accounts only.
+
+The same public guidance prohibits copying accounts owned by other traders, sharing signals, coordinated trading, and mirrored trading across different owners. It also treats EA permission as narrower than copier permission, so an automated system should not be inferred from copier permission alone.
+
+FundingTraders lists MT5 and TradeLocker. Only MT5 is a possible MT4/MT5 copier candidate. VPNs, VPSs, and proxies are allowed but monitored. Static-IP VPS use is recommended, and AI-generated automation does not reduce trader responsibility.
+
+## BrightFunded: broad same-owner permission, with detection and compatibility limits
+
+BrightFunded publicly permits copying across BrightFunded accounts, evaluation-firm accounts, and retail-brokerage accounts when every account is held by the same person. That is one of the broader same-owner answers in the matrix.
+
+The permission does not extend to relatives, friends, customers, other traders, signal groups, or managed accounts. BrightFunded publicly describes similarity detection and manual review. It also warns that third-party copier compatibility is not guaranteed.
+
+BrightFunded lists DXTrade, cTrader, and MT5. Only eligible non-US and non-UAE MT5 accounts are possible MT4/MT5 copier candidates. VPN or VPS use is allowed only for the account owner, and cross-account hedging is prohibited.
+
 ## Operational checklist before connecting any copier
 
 Record these facts before copying:
@@ -182,6 +200,8 @@ Useful public references:
 - [Alpha Capital copy trading rules](https://mentor.tickwire.io/alpha-capital-copy-trading-rules)
 - [Goat Funded Trader copy trading rules](https://mentor.tickwire.io/goat-funded-trader-copy-trading-rules)
 - [Maven Trading copy trading rules](https://mentor.tickwire.io/maven-trading-copy-trading-rules)
+- [FundingTraders copy trading rules](https://mentor.tickwire.io/fundingtraders-copy-trading-rules)
+- [BrightFunded copy trading rules](https://mentor.tickwire.io/brightfunded-copy-trading-rules)
 - [Prop firm drawdown calculator](https://mentor.tickwire.io/prop-firm-drawdown-calculator)
 - [Copy trading lot size calculator](https://mentor.tickwire.io/copy-trading-position-sizing)
 
@@ -233,3 +253,10 @@ Useful public references:
 - [Goat IP address and account access policy](https://help.goatfundedtrader.com/en/articles/10742103-ip-address-and-account-access-policy)
 - [Maven copier software answer](https://maventrading.crisp.help/en/article/is-copy-trading-between-accounts-allowed-and-can-traders-use-trade-copier-software-or-expert-advisors-oqnax0/)
 - [Maven FAQ and trading rules](https://maventrading.com/faqs)
+- [FundingTraders trading guidelines](https://fundingtraders.com/help/en/articles/12838492-general-trading-guidelines)
+- [FundingTraders platform login guide](https://fundingtraders.com/help/en/articles/12283589-trading-platforms-login-guide)
+- [FundingTraders 2-Step account guide](https://fundingtraders.com/help/en/articles/17589312-2-step-day-swing)
+- [BrightFunded copy trading answer](https://help.brightfunded.com/en/articles/9241709-is-copy-trading-allowed)
+- [BrightFunded platform answer](https://help.brightfunded.com/en/articles/10855521-what-trading-platform-does-brightfunded-offer)
+- [BrightFunded VPN and VPS answer](https://help.brightfunded.com/en/articles/9436443-is-it-permitted-to-use-a-vpn-vps-at-brightfunded)
+- [BrightFunded evaluation rules](https://help.brightfunded.com/en/articles/18457132-what-are-the-current-rules-for-the-evaluation-process)
