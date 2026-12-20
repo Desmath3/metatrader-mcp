@@ -37,6 +37,7 @@ https://api.tickwire.io/mcp
 - [Copy trading profit split calculator](https://mentor.tickwire.io/copy-trading-profit-split-calculator): model high-water mark performance fees, loss recovery, valuation conventions, and net ending capital.
 - [Copy trading risk calculator](https://mentor.tickwire.io/copy-trading-risk-calculator): model one copied losing trade across follower accounts, pip values, equity impact, and daily or drawdown rule room.
 - [Prop firm risk per trade calculator](https://mentor.tickwire.io/prop-firm-risk-per-trade-calculator): compare daily-room and losing-streak ceilings, convert them into broker-stepped units, and estimate streak probability.
+- [Copy trading correlation calculator](https://mentor.tickwire.io/copy-trading-correlation-calculator): paste daily account results, measure pair correlation and shared loss days, and estimate effective independent accounts.
 
 ## Technical guides
 
@@ -48,6 +49,7 @@ https://api.tickwire.io/mcp
 - [Copy trading profit split and high-water mark arithmetic](docs/copy-trading-profit-split-high-water-mark.md): gross-peak and net-equity conventions, loss recovery, no-high-water-mark comparison, evidence fields, and customer-facing term boundaries.
 - [MetaTrader copy trading correlated risk](docs/copy-trading-correlated-risk.md): follower-first loss arithmetic, pip-value assumptions, daily and drawdown room, floor states, evidence fields, and execution boundaries.
 - [Prop firm risk per trade and losing streak arithmetic](docs/prop-firm-risk-per-trade.md): rule-room ceilings, exact broker-step rounding, decimal boundaries, no-run recurrence, copy-trading constraints, and an operational checklist.
+- [MetaTrader copy trading correlation arithmetic](docs/copy-trading-correlation.md): Pearson pair correlation, shared loss days, effective independent accounts, worked examples, execution boundaries, and an operational checklist.
 
 ## Glama MCP listing
 
