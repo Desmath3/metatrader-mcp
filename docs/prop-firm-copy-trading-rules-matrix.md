@@ -37,6 +37,10 @@ A technically successful MT4 or MT5 copy does not prove rule permission. A writt
 | Audacity Capital | Copy trading is allowed between own Audacity accounts, and copying from an external account is allowed only when that account belongs to the trader | Third-party copying and third-party account management are prohibited. Public EA wording is ownership-based and narrow | MT5 is a possible MT4/MT5 copier candidate. DXtrade is outside MT4/MT5 scope, and US residents are directed toward DXTrade where permitted |
 | Blueberry Funded | Copy trading is permitted only between accounts the trader owns, including across platforms. Common copier tools are expressly described as workable for that use | Copying another trader, signal services, third-party management, and accounts the trader does not own are prohibited. The United States is listed as restricted from purchasing an evaluation | MT5 is a possible MT4/MT5 copier candidate only where the trader is eligible. TraderLocker is outside MT4/MT5 scope |
 | Funded Trading Plus | Copy trading is permitted between the trader's own accounts, and the copy rule names copy software such as Traders Connect as software traders use | Copying another trader or letting another trader copy you is prohibited. Overlapping same-market, same-direction trades across different owners may be flagged. EA wording says an EA may not copy trade across FT+ accounts, while allocation wording separately says accounts must be traded separately before cross-referencing copy permission | MT5 is a possible MT4/MT5 copier candidate outside the US. Match Trader is outside MT4/MT5 scope, and MT5 is not available in the US |
+| For Traders | Copy-trading software is allowed between the trader's own accounts. External personal or other-firm accounts can be followers only when the For Traders account is the master | Copying into For Traders from an external account, another person, or signals is forbidden. Group trading, cross-account hedging, fully automated bots, and trades closed in under five seconds are prohibited | MT5 is a possible MT4/MT5 copier candidate only outside the USA. TradeLocker, the 24/7 terminal, MT4, and cTrader are outside that fit |
+| City Traders Imperium | Copying is allowed when the CTI account is the master, including copying to personal broker accounts, other prop firm accounts, or multiple CTI accounts | Copying into CTI from other prop firms or personal accounts is prohibited. VPS copy trading needs preapproval, no VPN or IP masking, and possible Remote Desktop login evidence | MT5 is a possible MT4/MT5 copier candidate only outside the USA. Match-Trader is the US route and is outside MT4/MT5 copier scope |
+| Hola Prime | Same-owner copying is allowed. Challenge copying is broad, funded copying is limited to one master plus one copier, and third-party copiers are allowed on supported platforms | Copying from other prop firms into Hola Prime, copying different people, signals, or external masters is prohibited. The lead account must have the lowest maximum position size. VPS use is narrower than copier permission | MT5 is a possible MT4/MT5 copier candidate only for eligible non-US traders. Match-Trader, TradeLocker, and cTrader are outside that fit |
+| RZR Funded | Copying is allowed between the trader's own RZR Funded Challenge Accounts within a $400,000 combined capital cap. The merge answer expressly says multiple accounts can be managed with a trade copier when compliant | Copying friends, family, third-party traders, account managers, and challenge-passing services is prohibited. Instant accounts are manual only. Shared or masked device IDs, IP addresses, VPNs, proxies, and virtual machines can be enforcement evidence | MT5 is a possible MT4/MT5 copier candidate for eligible non-US Challenge setups. The public copy answer names Challenge Accounts rather than every product stage |
 
 ## FTMO: Futures and CFD products are different
 
@@ -197,6 +201,38 @@ The EA answer is narrower. It says group copy trading across multiple users and 
 
 MT5 is the only possible MT4/MT5 copier candidate. Match Trader is outside that scope. Funded Trading Plus says MT5 is not available in the US, so regional platform access is a separate hard gate. Hosted cloud or VPS access is not explicitly analyzed in the public copy answer, so the exact connection method also needs verification.
 
+## For Traders: copier software is allowed only in the master-to-follower direction
+
+For Traders publicly allows copy-trading software between a trader's own accounts. The direction rule is the decisive detail. External personal or other-firm accounts can be followers when the For Traders account is the master. Copying into a For Traders account from an external account, another person's account, or signals is forbidden.
+
+The forbidden-practices wording separately prohibits group trading, signal trading, cross-account hedging, fully automated bots, and trades closed in under five seconds. Copier permission therefore does not mean unrestricted automation. VPN and VPS use is broadly allowed in the public travel answer, but ownership, restricted-country, and platform rules still apply.
+
+MT5 is the only possible MT4/MT5 copier candidate and only outside the USA. TradeLocker, the 24/7 terminal, MT4, and cTrader are outside that fit. US access uses non-MT5 platform routes, so US traders should not treat the positive copier wording as an MT5 copier fit.
+
+## City Traders Imperium: CTI must be the master, and VPS copying needs preapproval
+
+City Traders Imperium publicly allows copy trading when the CTI account is the master. Permitted follower destinations include personal broker accounts, other prop firm accounts, and multiple CTI accounts. Copying into CTI from other prop firms or personal accounts is prohibited. Copying other traders, signal services, outsourced trading, and shared EAs are also prohibited.
+
+The infrastructure rule is unusually specific. VPS copy trading needs preapproval, no VPN or IP masking, and possible Remote Desktop login evidence. Manual VPS trading needs explicit approval. Device, household, travel, EA, and cross-account hedging rules are strict.
+
+MT5 is a possible MT4/MT5 copier candidate only outside the USA. Match-Trader is the US route and is outside MT4/MT5 copier scope. A trader should therefore verify region, direction, VPS approval, and product rules before connecting any hosted copier.
+
+## Hola Prime: explicit copier permission, but funded copying and VPS use are narrow
+
+Hola Prime publicly defines copy trading broadly, including automatic or systematic replication through a trade copier, EA, API, third-party software, or another method. Same-owner copying is allowed. Challenge-to-Challenge copying has no numerical restriction when every participating account belongs to the same individual.
+
+Funded copying is much narrower. The public answer limits it to one master account and one copier account, both registered to and owned by the same individual. The lead account must have the lowest maximum position size. Copying from other prop firms into Hola Prime, copying different people, signals, or external masters is prohibited.
+
+The rulebook says third-party copiers are allowed on supported platforms, while Hola Prime does not support external tools and leaves copier or platform issues with the trader. VPS permission is narrower than copier permission: it applies only to trade-taking EAs, requires a static dedicated IP, prohibits manual VPS trading, and is prohibited on 2-Step Fly accounts. MT5 is a possible MT4/MT5 copier candidate only for eligible non-US traders.
+
+## RZR Funded: explicit trade copier evidence for same-owner Challenge accounts
+
+RZR Funded publicly says traders may copy trade between their own RZR Funded Challenge Accounts. Total combined capital across linked accounts must not exceed $400,000, every account must belong to the trader, and copying between different individuals is strictly prohibited.
+
+The account-merging answer is unusually direct about software. It says traders may manage multiple accounts using a trade copier when the activity remains compliant with the copy trading policy. That is stronger evidence than a general own-account copying answer, but it still does not make every product or connection method compliant.
+
+Instant accounts are manual only, and EAs, bots, and automated trading are prohibited there. RZR's terms also treat shared, masked, or linked device identifiers, IP addresses, VPNs, proxies, virtual machines, or similar technical means as possible evidence of common ownership, control, or coordinated activity. MT5 is a possible MT4/MT5 copier candidate only for eligible non-US Challenge setups.
+
 ## Operational checklist before connecting any copier
 
 Record these facts before copying:
@@ -246,6 +282,10 @@ Useful public references:
 - [Audacity Capital copy trading rules](https://mentor.tickwire.io/audacity-capital-copy-trading-rules)
 - [Blueberry Funded copy trading rules](https://mentor.tickwire.io/blueberry-funded-copy-trading-rules)
 - [Funded Trading Plus copy trading rules](https://mentor.tickwire.io/funded-trading-plus-copy-trading-rules)
+- [For Traders copy trading rules](https://mentor.tickwire.io/for-traders-copy-trading-rules)
+- [City Traders Imperium copy trading rules](https://mentor.tickwire.io/city-traders-imperium-copy-trading-rules)
+- [Hola Prime copy trading rules](https://mentor.tickwire.io/hola-prime-copy-trading-rules)
+- [RZR Funded copy trading rules](https://mentor.tickwire.io/rzr-funded-copy-trading-rules)
 - [Prop firm drawdown calculator](https://mentor.tickwire.io/prop-firm-drawdown-calculator)
 - [Copy trading lot size calculator](https://mentor.tickwire.io/copy-trading-position-sizing)
 
@@ -321,3 +361,19 @@ Useful public references:
 - [Funded Trading Plus allocation answer](https://help.fundedtradingplus.com/amount-under-managementaumhow-many-accounts-can-i-have/)
 - [Funded Trading Plus platform answer](https://help.fundedtradingplus.com/which-platforms-do-you-offer/)
 - [Funded Trading Plus hedging answer](https://help.fundedtradingplus.com/do-you-permit-hedging/)
+- [For Traders allowed practices](https://help.fortraders.com/en/articles/15342912-what-is-allowed-with-us)
+- [For Traders forbidden practices](https://help.fortraders.com/en/articles/15343227-what-is-forbidden-with-us)
+- [For Traders platform answer](https://help.fortraders.com/en/articles/8075336-what-platforms-can-i-choose-for-trading)
+- [For Traders VPN and VPS answer](https://help.fortraders.com/en/articles/18622163-can-i-trade-while-travelling-or-use-a-vpn-or-vps)
+- [CTI copy trading policy](https://citytradersimperium.com/helpcenter/articles/12879295-copy-trading-policy/)
+- [CTI IP, VPS, VPN, and device rules](https://citytradersimperium.com/helpcenter/articles/12879311-ip-vps-vpn-max-number-of-devices-allowed-to-use/)
+- [CTI platform answer](https://citytradersimperium.com/helpcenter/articles/12877932-platforms-symbols-commissions-spreads-swaps/)
+- [CTI EA trading rules](https://citytradersimperium.com/ea-trading-rules/)
+- [Hola Prime EA and copy trading answer](https://holaprime.com/forex/faq/trading-conditions/ea-algorithmic-copy-trading/)
+- [Hola Prime platforms and trade copier rulebook](https://www.holaprime.com/rulebook/platforms-markets-execution/)
+- [Hola Prime device and registration policy](https://www.holaprime.com/forex/faq/about-hola-prime/device-registration-compliance-policy/)
+- [RZR Funded copy trading answer](https://help.rzrfunded.com/en/support/solutions/articles/158000470650-does-rzr-funded-allow-copy-trading-)
+- [RZR Funded account merging answer](https://help.rzrfunded.com/en/support/solutions/articles/158000470653-can-i-merge-my-accounts-)
+- [RZR Funded EA answer](https://help.rzrfunded.com/en/support/solutions/articles/158000470654-can-i-trade-with-an-ea-)
+- [RZR Funded restricted countries](https://help.rzrfunded.com/en/support/solutions/articles/158000470569-are-there-any-restricted-countries-for-rzr-funded-)
+- [RZR Funded terms](https://rzrfunded.com/terms-conditions/)
