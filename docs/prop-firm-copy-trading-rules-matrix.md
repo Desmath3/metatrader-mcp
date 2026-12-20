@@ -24,6 +24,9 @@ A technically successful MT4 or MT5 copy does not prove rule permission. A writt
 | FundedNext CFD Challenge | Copying between one's own FundedNext Challenge Accounts is allowed up to $300,000 combined capital, with one master account | Copying involving a FundedNext Account is prohibited. Copying between different individuals is prohibited. External cloud copier services are not allowed. A VPS-based copier is permitted only between the trader's own Challenge accounts | MT4 and MT5 are possible CFD platforms, but the cloud-copier prohibition is decisive for hosted copier access |
 | FundedNext Stellar Instant | Copying is allowed only within Stellar Instant Accounts owned by the same individual | Copying across accounts belonging to different individuals is prohibited. Maximum active allocation is $20,000 and account merging is not allowed | MT4 or MT5 may be a technical candidate only after the exact platform, add-on, and connection method are verified |
 | FundedNext Futures | Own-trade copying within FundedNext is allowed, and copying between FundedNext and other prop firms can be allowed when all accounts are same-owner and exact-name verification matches | Group trading, signal services, coordination, and copying another person's account remain prohibited | Futures uses Tradovate, NinjaTrader, or TradingView, not MT4 or MT5 |
+| E8 Markets | Public wording is comparatively permissive for same-owner copying across SimFi Challenge, SimFi Performance, and personal accounts | Team copying, signal services, copying other people, cross-account hedging, multiple profiles, and allocation abuse remain prohibited. Broad tool permission should still be verified for hosted access | Only non-US Classic Markets on MT5 is a possible MT4/MT5 copier candidate. TradeLocker, Match Trader, cTrader, and E8 Terminal are outside MT4/MT5 scope |
+| AquaFunded | Public wording allows copying between AquaFunded accounts, between funded and evaluation accounts in either direction, and between AquaFunded and external accounts when the personal accounts are legally bound to the account holder | Allocation, merger, strategy, and trading-rule limits still apply. Hosted cloud access is not explicitly analyzed in the public copy answer | MT5 is the only possible MT4/MT5 copier candidate. AquaFunded publicly lists MatchTrader, TradeLocker, MT5, and cTrader, not MT4 |
+| FXIFY | Public wording allows copying between FXIFY accounts and from FXIFY accounts to other accounts in some setups | Instant Funding LITE and Instant Funding exclude copy trading. Inbound copying requires approval and a 30-day named statement. 2 Phase PRO cannot copy inbound but can be master. Copying a third party violates terms | Only non-US MT5 is a clear possible MT4/MT5 copier candidate. TradingView and DXtrade are outside MT4/MT5 scope. MT4 wording is inconsistent and must be verified |
 
 ## FTMO: Futures and CFD products are different
 
@@ -79,6 +82,31 @@ The5ers' prohibited-practices page separately lists trade coordination or copy t
 
 Platform availability is also product-specific. The5ers says non-US CFD clients can use MetaTrader 5, cTrader, and TradingView, while US-based CFD clients can use TradingView. Its Futures FAQ says BlackArrow is currently the only supported Futures platform.
 
+
+## E8 Markets: broad same-owner wording still has hard boundaries
+
+E8 Markets publicly says copy trading can be allowed across SimFi Challenge accounts, SimFi Performance accounts, and personal accounts belonging to the same trader. It also says traders can use trade copying tools or software.
+
+That is broader than many prop firm answers, but it is not unlimited. Team trading, signal services, copying other people, cross-account hedging, multiple profiles, and allocation abuse remain prohibited. Allocation can also apply at household level, and multiple E8X Profiles must not be used to bypass allocation rules.
+
+Platform and region decide technical fit. E8's platform table makes MT5 available only for Classic Markets outside the United States. TradeLocker, Match Trader, cTrader, and E8 Terminal are outside the MT4/MT5 copier scope. Broad tool permission is not the same as written approval of every hosted cloud connection method.
+
+## AquaFunded: direction is broad, but ownership and allocation still control scale
+
+AquaFunded publicly says copy trading is allowed between AquaFunded accounts, between funded and evaluation accounts in either direction, and between AquaFunded and external accounts when the personal accounts are legally bound to the account holder. A separate official answer says trade copiers are permitted when managing the trader's own AquaFunded accounts, subject to all trading rules.
+
+That is broad, but it should not be read as permission to copy a friend, customer, signal provider, challenge-passing service, or mentor. The ownership phrase is the hard boundary. Allocation and merger rules also matter: eligible funded accounts can merge up to the published $400,000 maximum active funded allocation, while Instant Funding accounts cannot merge.
+
+AquaFunded publicly lists MatchTrader, TradeLocker, MetaTrader 5, and cTrader. It does not list MetaTrader 4 in the platform answer. MT5 is therefore the only possible MT4/MT5 copier candidate. The public copy answer does not explicitly analyze hosted cloud access, so the exact connection method should still be confirmed in writing.
+
+## FXIFY: direction, program, approval, and region all change the answer
+
+FXIFY publicly says copying between FXIFY accounts and from FXIFY accounts to other accounts is allowed in some setups. The same public answer has major exceptions. Copy trading is not allowed on Instant Funding LITE or Instant Funding accounts. Copying from a third party violates the terms.
+
+Inbound copying is separate. FXIFY says copying into an FXIFY account requires approval and a 30-day trading statement clearly showing the trader's name. The 2 Phase PRO answer is asymmetric: the account cannot copy from another account, but it can be the Master account. The 3 Phase account answer says copy trading is allowed with prior approval.
+
+FXIFY's platform answer lists TradingView, MetaTrader 5, and DXtrade, and says MetaTrader is unavailable to US clients. Other public wording around Platform 4 is inconsistent enough that MT4 should be verified in the exact product and checkout rather than assumed. Only non-US MT5 is a clear possible MT4/MT5 copier candidate, and technical compatibility does not override program or approval rules.
+
 ## Operational checklist before connecting any copier
 
 Record these facts before copying:
@@ -111,6 +139,7 @@ Useful public references:
 - [FundingPips copy trading rules](https://mentor.tickwire.io/fundingpips-copy-trading-rules)
 - [The5ers copy trading rules](https://mentor.tickwire.io/the5ers-copy-trading-rules)
 - [FundedNext copy trading rules](https://mentor.tickwire.io/fundednext-copy-trading-rules)
+- [E8 Markets copy trading rules](https://mentor.tickwire.io/e8-markets-copy-trading-rules)
 - [Prop firm drawdown calculator](https://mentor.tickwire.io/prop-firm-drawdown-calculator)
 - [Copy trading lot size calculator](https://mentor.tickwire.io/copy-trading-position-sizing)
 
@@ -135,3 +164,16 @@ Useful public references:
 - [FundedNext Stellar Instant account guide](https://help.fundednext.com/en/articles/17253243-stellar-instant-account)
 - [FundedNext Futures copy and group trading policy](https://helpfutures.fundednext.com/en/articles/17230319-what-is-copy-group-trading-policy-at-fundednext-futures)
 - [FundedNext Futures platform answer](https://helpfutures.fundednext.com/en/articles/17225732-what-trading-platforms-does-fundednext-futures-offer)
+- [E8 copy trading and team trading answer](https://help.e8markets.com/en/articles/9453469-can-i-copy-trades-or-trade-as-a-team)
+- [E8 trading policies and prohibited strategies](https://help.e8markets.com/en/articles/6929927-trading-policies-and-prohibited-trading-strategies)
+- [E8 account allocation answer](https://help.e8markets.com/en/articles/5515039-how-many-accounts-can-i-apply-for-at-once)
+- [E8 platform answer](https://help.e8markets.com/en/articles/9799834-available-trading-platforms)
+- [AquaFunded copy trading answer](https://help.aquafunded.com/en/articles/11877755-is-copy-trading-allowed)
+- [AquaFunded EA and trade copier answer](https://help.aquafunded.com/en/articles/11831659-are-eas-trade-copiers-allowed)
+- [AquaFunded account count and allocation answer](https://help.aquafunded.com/en/articles/9251037-how-many-accounts-can-i-trade)
+- [AquaFunded platform answer](https://help.aquafunded.com/en/articles/9250960-what-platforms-are-available)
+- [AquaFunded other trading rules](https://help.aquafunded.com/en/articles/11831701-other-rules)
+- [FXIFY copy trading answer](https://fxify.com/faqs/all-faqs/is-copy-trading-allowed/)
+- [FXIFY 2 Phase PRO copy answer](https://fxify.com/faqs/all-faqs/two-phase-pro/2-phase-pro-can-i-copy-trade-from-my-other-fxify-accounts-or-external-accounts/)
+- [FXIFY 3 Phase account answer](https://intercom.help/fxify/en/articles/14835023-the-3-phase-account)
+- [FXIFY platform answer](https://fxify.com/faqs/all-faqs/what-platforms-can-i-use-to-trade-on/)
