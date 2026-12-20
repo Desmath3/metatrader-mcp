@@ -29,6 +29,8 @@ A technically successful MT4 or MT5 copy does not prove rule permission. A writt
 | FXIFY | Public wording allows copying between FXIFY accounts and from FXIFY accounts to other accounts in some setups | Instant Funding LITE and Instant Funding exclude copy trading. Inbound copying requires approval and a 30-day named statement. 2 Phase PRO cannot copy inbound but can be master. Copying a third party violates terms | Only non-US MT5 is a clear possible MT4/MT5 copier candidate. TradingView and DXtrade are outside MT4/MT5 scope. MT4 wording is inconsistent and must be verified |
 | Blue Guardian | Copying is publicly allowed only between accounts the trader legally owns. Futures wording explicitly allows third-party copier software for same-owner copying | Copying other traders, signal providers, trade groups, coordinated trading, and cross-account hedging are prohibited. CID device linkage, credential rules, and automation restrictions can make hosted cloud access uncertain | Only non-US CFD on MT5 is a possible MT4/MT5 copier candidate. Match Trader, US CFD, NinjaTrader, and Tradovate Futures are outside that fit |
 | Alpha Capital | Approved same-owner copying is permitted. External masters require ownership evidence, and Alpha-to-Alpha copying requires master and slave account numbers before copying | Copying groups or fellow traders is prohibited as group trading. Alpha Direct and Swap-free accounts are excluded. VPS use requires a static dedicated IP and prior notice | Only eligible non-US MT5 accounts are possible MT4/MT5 copier candidates. Copying is not possible on or from cTrader, DXtrade, or TradeLocker. US residents have no clear MT5 copier fit |
+| Goat Funded Trader | Manual own-account copying and the native GOAT Trade Copier are allowed between Goat evaluation and funded accounts in any direction | External accounts, other traders, signal providers, groups, third-party copiers, copy tools, and copier EAs are prohibited. Hosted, VPS, remote, or third-party cloud copiers are prohibited except the native copier | No third-party MT4/MT5 copier fit despite MT5 support. The native GOAT copier works across MT5, Match-Trader, and TradeLocker |
+| Maven Trading | Manual copying of the trader's own trades across the trader's own accounts is allowed, including manually repeated trades at other prop firms | Copying another individual is prohibited. Copier software, bots, EAs, and automated copying tools are prohibited even after a manual master trade. Opposite positions across accounts are prohibited as hedging | No third-party MT4/MT5 copier fit despite MT5 support. Maven requires manual execution on MT5 or Match Trader, and Match Trader is outside that fit |
 
 ## FTMO: Futures and CFD products are different
 
@@ -125,6 +127,22 @@ The platform boundary is unusually strict. Alpha says copy trading is not availa
 
 A VPN or VPS must use a static dedicated IP address and be disclosed to support before use. Shared hosted copier infrastructure should not be assumed compliant. EA pre-approval is also a separate question from copier approval, and fully automated systems that execute trades independently are prohibited.
 
+## Goat Funded Trader: native copier yes, third-party copier no
+
+Goat Funded Trader publicly allows manual copying of a trader's own trades and use of the native GOAT Trade Copier between Goat evaluation and funded accounts in any direction. The native copier works across MetaTrader 5, Match-Trader, and TradeLocker, with published sizing modes including equity-to-equity, lot multiplier, risk multiplier, fixed lot, fixed percent risk, and fixed risk amount.
+
+External accounts are different. Goat's copy trading answer prohibits copying external accounts even when the trader owns them, and it prohibits copying other traders, signal providers, groups, third-party copiers, copy tools, and copier EAs. This is not a broad same-owner external-account model.
+
+Hosting rules are also unusually strict. Goat says hosted, VPS, remote, or third-party cloud copiers are prohibited, with the native GOAT copier as the explicit exception. MT5 platform support therefore does not create a third-party MT4/MT5 copier fit.
+
+## Maven Trading: manual copying yes, automation no
+
+Maven Trading publicly allows manual copying of a trader's own trades across the trader's own accounts, including manually repeated trades at other prop firms. It also says manually setting limit orders that trigger simultaneously across multiple accounts is permitted.
+
+That manual permission does not extend to software. Maven prohibits copier software, bots, EAs, and automated copying tools across platforms and account types, even after a manual master trade. Copying another individual is prohibited, and opposite positions across accounts are prohibited as hedging.
+
+Maven offers MT5 and Match Trader. MT5 is technically compatible with MT4/MT5 copier connectivity in isolation, but Maven's manual-only rule means there is no honest third-party automated copier fit. Match Trader is outside MT4/MT5 copier scope.
+
 ## Operational checklist before connecting any copier
 
 Record these facts before copying:
@@ -162,6 +180,8 @@ Useful public references:
 - [FXIFY copy trading rules](https://mentor.tickwire.io/fxify-copy-trading-rules)
 - [Blue Guardian copy trading rules](https://mentor.tickwire.io/blue-guardian-copy-trading-rules)
 - [Alpha Capital copy trading rules](https://mentor.tickwire.io/alpha-capital-copy-trading-rules)
+- [Goat Funded Trader copy trading rules](https://mentor.tickwire.io/goat-funded-trader-copy-trading-rules)
+- [Maven Trading copy trading rules](https://mentor.tickwire.io/maven-trading-copy-trading-rules)
 - [Prop firm drawdown calculator](https://mentor.tickwire.io/prop-firm-drawdown-calculator)
 - [Copy trading lot size calculator](https://mentor.tickwire.io/copy-trading-position-sizing)
 
@@ -206,3 +226,10 @@ Useful public references:
 - [Alpha Capital platform answer](https://help.alphacapitalgroup.uk/en/articles/6933883-what-trading-platforms-are-available-for-use)
 - [Alpha Capital IP, VPN, and VPS answer](https://help.alphacapitalgroup.uk/en/articles/8420522-what-is-the-ip-rule-are-vpns-and-vpss-allowed)
 - [Alpha Capital EA answer](https://help.alphacapitalgroup.uk/en/articles/6934236-can-i-use-an-expert-advisor-ea)
+- [GOAT Trade Copier rules and cost](https://help.goatfundedtrader.com/en/articles/17594664-goat-trade-copier-how-it-works-and-what-it-costs)
+- [Goat copy trading and signals](https://help.goatfundedtrader.com/en/articles/15945071-copy-trading-and-signals)
+- [Goat Expert Advisor rules](https://help.goatfundedtrader.com/en/articles/10749630-can-i-use-expert-advisors-eas)
+- [Goat VPN, VPS, proxy, and hosting answer](https://help.goatfundedtrader.com/en/articles/17362726-can-i-use-a-vpn-vps-proxy-or-any-other-hosting-service-while-trading)
+- [Goat IP address and account access policy](https://help.goatfundedtrader.com/en/articles/10742103-ip-address-and-account-access-policy)
+- [Maven copier software answer](https://maventrading.crisp.help/en/article/is-copy-trading-between-accounts-allowed-and-can-traders-use-trade-copier-software-or-expert-advisors-oqnax0/)
+- [Maven FAQ and trading rules](https://maventrading.com/faqs)
