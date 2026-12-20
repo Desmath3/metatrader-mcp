@@ -33,6 +33,7 @@ A technically successful MT4 or MT5 copy does not prove rule permission. A writt
 | Maven Trading | Manual copying of the trader's own trades across the trader's own accounts is allowed, including manually repeated trades at other prop firms | Copying another individual is prohibited. Copier software, bots, EAs, and automated copying tools are prohibited even after a manual master trade. Opposite positions across accounts are prohibited as hedging | No third-party MT4/MT5 copier fit despite MT5 support. Maven requires manual execution on MT5 or Match Trader, and Match Trader is outside that fit |
 | FundingTraders | Copy software is allowed between own FundingTraders Pro accounts and from own external broker or firm accounts into FundingTraders Pro | Copying accounts owned by other traders and sharing signals are prohibited. Coordinated or mirrored trading across different owners is prohibited. EA permission is narrower than copier permission | MT5 is a possible MT4/MT5 copier candidate. TradeLocker is not supported |
 | BrightFunded | Copying is permissible across BrightFunded, evaluation-firm, and retail-brokerage accounts when every account is held by the same person | Copying relatives, friends, customers, other traders, signal groups, or managed accounts is prohibited. Similarity detection can trigger manual review. Third-party copier compatibility is not guaranteed | Eligible non-US and non-UAE MT5 is a possible MT4/MT5 copier candidate. DXTrade and cTrader are outside MT4/MT5 scope. MT5 is unavailable in the US or UAE |
+| FunderPro | General rules permit copy trading tools or signal mirroring only between accounts personally owned by the same trader | Copying other users, external signal services, and trader copying networks is prohibited. Instant rules separately prohibit replication across multiple accounts | MT5 is a possible MT4/MT5 copier candidate. cTrader and TradeLocker are outside MT4/MT5 scope, and MT5 services are not intended for US citizens or residents |
 
 ## FTMO: Futures and CFD products are different
 
@@ -161,6 +162,14 @@ The permission does not extend to relatives, friends, customers, other traders, 
 
 BrightFunded lists DXTrade, cTrader, and MT5. Only eligible non-US and non-UAE MT5 accounts are possible MT4/MT5 copier candidates. VPN or VPS use is allowed only for the account owner, and cross-account hedging is prohibited.
 
+## FunderPro: positive same-owner permission with an Instant-program caution
+
+FunderPro publicly permits copy trading only between accounts the trader personally owns. Its answer expressly includes copy trading tools or signal mirroring from one of the trader's challenges to another when both accounts are under the same name and ownership.
+
+Copying other users, external signal services, and trader copying networks is prohibited. The Instant program violation rules separately list replicating trades across multiple accounts as prohibited abuse. That wording is not fully reconciled with the general own-account copy answer, so Instant accounts need written verification before automation.
+
+FunderPro offers MT5, cTrader, and TradeLocker. Only MT5 is a possible MT4/MT5 copier candidate. VPN and VPS use is permitted within jurisdictional limits. EA ownership, allocation caps, regional restrictions, and cross-account hedging rules remain separate.
+
 ## Operational checklist before connecting any copier
 
 Record these facts before copying:
@@ -202,6 +211,7 @@ Useful public references:
 - [Maven Trading copy trading rules](https://mentor.tickwire.io/maven-trading-copy-trading-rules)
 - [FundingTraders copy trading rules](https://mentor.tickwire.io/fundingtraders-copy-trading-rules)
 - [BrightFunded copy trading rules](https://mentor.tickwire.io/brightfunded-copy-trading-rules)
+- [FunderPro copy trading rules](https://mentor.tickwire.io/funderpro-copy-trading-rules)
 - [Prop firm drawdown calculator](https://mentor.tickwire.io/prop-firm-drawdown-calculator)
 - [Copy trading lot size calculator](https://mentor.tickwire.io/copy-trading-position-sizing)
 
@@ -260,3 +270,7 @@ Useful public references:
 - [BrightFunded platform answer](https://help.brightfunded.com/en/articles/10855521-what-trading-platform-does-brightfunded-offer)
 - [BrightFunded VPN and VPS answer](https://help.brightfunded.com/en/articles/9436443-is-it-permitted-to-use-a-vpn-vps-at-brightfunded)
 - [BrightFunded evaluation rules](https://help.brightfunded.com/en/articles/18457132-what-are-the-current-rules-for-the-evaluation-process)
+- [FunderPro copy trading answer](https://support.funderpro.com/en/articles/378022-is-copy-trading-allowed)
+- [FunderPro VPN and VPS answer](https://support.funderpro.com/en/articles/378005-are-vpn-and-vps-allowed)
+- [FunderPro platform page](https://funderpro.com/trading-platforms/)
+- [FunderPro Instant violations](https://support.funderpro.com/en/articles/527863-instant-trading-rule-violations-prohibited-behavior)
