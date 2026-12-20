@@ -262,6 +262,7 @@ Useful public references:
 
 - [General prop firm copier rules](https://mentor.tickwire.io/prop-firm-copy-trading)
 - [Prop firm copy trading rules comparison](https://mentor.tickwire.io/prop-firm-copy-trading-rules-comparison)
+- [Futures prop firm copy trading rules comparison](https://mentor.tickwire.io/futures-prop-firm-copy-trading-rules)
 - [Prop firms that allow MT5 copy trading](https://mentor.tickwire.io/prop-firms-that-allow-mt5-copy-trading)
 - [MT5 prop firms for US traders](https://mentor.tickwire.io/mt5-prop-firms-us-traders)
 - [Prop firm trade copier guide](https://mentor.tickwire.io/prop-firm-trade-copier)
