@@ -232,7 +232,6 @@ Useful public references:
 - [FunderPro copy trading rules](https://mentor.tickwire.io/funderpro-copy-trading-rules)
 - [Audacity Capital copy trading rules](https://mentor.tickwire.io/audacity-capital-copy-trading-rules)
 - [Blueberry Funded copy trading rules](https://mentor.tickwire.io/blueberry-funded-copy-trading-rules)
-- [Prop firms that allow MT5 copy trading](https://mentor.tickwire.io/prop-firms-that-allow-mt5-copy-trading)
 - [Prop firm drawdown calculator](https://mentor.tickwire.io/prop-firm-drawdown-calculator)
 - [Copy trading lot size calculator](https://mentor.tickwire.io/copy-trading-position-sizing)
 
