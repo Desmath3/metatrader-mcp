@@ -36,6 +36,7 @@ A technically successful MT4 or MT5 copy does not prove rule permission. A writt
 | FunderPro | General rules permit copy trading tools or signal mirroring only between accounts personally owned by the same trader | Copying other users, external signal services, and trader copying networks is prohibited. Instant rules separately prohibit replication across multiple accounts | MT5 is a possible MT4/MT5 copier candidate. cTrader and TradeLocker are outside MT4/MT5 scope, and MT5 services are not intended for US citizens or residents |
 | Audacity Capital | Copy trading is allowed between own Audacity accounts, and copying from an external account is allowed only when that account belongs to the trader | Third-party copying and third-party account management are prohibited. Public EA wording is ownership-based and narrow | MT5 is a possible MT4/MT5 copier candidate. DXtrade is outside MT4/MT5 scope, and US residents are directed toward DXTrade where permitted |
 | Blueberry Funded | Copy trading is permitted only between accounts the trader owns, including across platforms. Common copier tools are expressly described as workable for that use | Copying another trader, signal services, third-party management, and accounts the trader does not own are prohibited | MT5 is a possible MT4/MT5 copier candidate. TraderLocker is outside MT4/MT5 scope |
+| Funded Trading Plus | Copy trading is permitted between the trader's own accounts, and the copy rule names copy software such as Traders Connect as software traders use | Copying another trader or letting another trader copy you is prohibited. Overlapping same-market, same-direction trades across different owners may be flagged. EA wording says an EA may not copy trade across FT+ accounts, while allocation wording separately says accounts must be traded separately before cross-referencing copy permission | MT5 is a possible MT4/MT5 copier candidate outside the US. Match Trader is outside MT4/MT5 scope, and MT5 is not available in the US |
 
 ## FTMO: Futures and CFD products are different
 
@@ -188,6 +189,14 @@ The same answer says trade decisions must still be the trader's own. Blueberry d
 
 MT5 is the only possible MT4/MT5 copier candidate. TraderLocker is outside that scope. VPN or VPS use requires a static IP address, household and device rules are strict, and proprietary EA consent is a separate requirement. Public wording is not equally clear about synthetic-account EA treatment after the October 2026 rule change, so exact synthetic setups need written verification.
 
+## Funded Trading Plus: positive copier wording, but EA and allocation wording conflict
+
+Funded Trading Plus publicly says copy trading is permitted provided it is between the trader's own accounts only. Copying another trader's trades, or allowing another trader to copy yours, is strictly prohibited. The same copy answer says traders with multiple accounts of their own are welcome to manage them together and names copy trading software such as Traders Connect as software traders use.
+
+The EA answer is narrower. It says group copy trading across multiple users and hedging across accounts are not permitted, and that the trader is not permitted to use an EA to copy trade or hedge across one or more FT+ accounts. The allocation answer adds more uncertainty by saying accounts must be traded separately and must not have copy trading or hedging across accounts, then immediately says copy trading is allowed and cross-references the copy article. That conflict should be resolved in writing before automation.
+
+MT5 is the only possible MT4/MT5 copier candidate. Match Trader is outside that scope. Funded Trading Plus says MT5 is not available in the US, so regional platform access is a separate hard gate. Hosted cloud or VPS access is not explicitly analyzed in the public copy answer, so the exact connection method also needs verification.
+
 ## Operational checklist before connecting any copier
 
 Record these facts before copying:
@@ -235,6 +244,7 @@ Useful public references:
 - [FunderPro copy trading rules](https://mentor.tickwire.io/funderpro-copy-trading-rules)
 - [Audacity Capital copy trading rules](https://mentor.tickwire.io/audacity-capital-copy-trading-rules)
 - [Blueberry Funded copy trading rules](https://mentor.tickwire.io/blueberry-funded-copy-trading-rules)
+- [Funded Trading Plus copy trading rules](https://mentor.tickwire.io/funded-trading-plus-copy-trading-rules)
 - [Prop firm drawdown calculator](https://mentor.tickwire.io/prop-firm-drawdown-calculator)
 - [Copy trading lot size calculator](https://mentor.tickwire.io/copy-trading-position-sizing)
 
@@ -304,3 +314,8 @@ Useful public references:
 - [Blueberry VPN and VPS answer](https://help.blueberryfunded.com/en/articles/9859313-is-vpn-or-vps-allowed)
 - [Blueberry IP rule](https://help.blueberryfunded.com/en/articles/9774387-what-is-your-ip-rule-regarding-multiple-accounts)
 - [Blueberry EA answer](https://help.blueberryfunded.com/en/articles/9550892-do-you-allow-bots-and-ea-expert-advisor-trading)
+- [Funded Trading Plus copy trading rules](https://help.fundedtradingplus.com/copy-trading-rules/)
+- [Funded Trading Plus EA, algo, and bot answer](https://help.fundedtradingplus.com/does-your-simulated-live-environment-support-the-use-of-eas-algos-or-bots/)
+- [Funded Trading Plus allocation answer](https://help.fundedtradingplus.com/amount-under-managementaumhow-many-accounts-can-i-have/)
+- [Funded Trading Plus platform answer](https://help.fundedtradingplus.com/which-platforms-do-you-offer/)
+- [Funded Trading Plus hedging answer](https://help.fundedtradingplus.com/do-you-permit-hedging/)
