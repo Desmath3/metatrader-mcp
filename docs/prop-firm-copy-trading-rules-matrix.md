@@ -140,6 +140,8 @@ Useful public references:
 - [The5ers copy trading rules](https://mentor.tickwire.io/the5ers-copy-trading-rules)
 - [FundedNext copy trading rules](https://mentor.tickwire.io/fundednext-copy-trading-rules)
 - [E8 Markets copy trading rules](https://mentor.tickwire.io/e8-markets-copy-trading-rules)
+- [AquaFunded copy trading rules](https://mentor.tickwire.io/aquafunded-copy-trading-rules)
+- [FXIFY copy trading rules](https://mentor.tickwire.io/fxify-copy-trading-rules)
 - [Prop firm drawdown calculator](https://mentor.tickwire.io/prop-firm-drawdown-calculator)
 - [Copy trading lot size calculator](https://mentor.tickwire.io/copy-trading-position-sizing)
 
