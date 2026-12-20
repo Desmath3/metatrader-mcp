@@ -34,6 +34,7 @@ A technically successful MT4 or MT5 copy does not prove rule permission. A writt
 | FundingTraders | Copy software is allowed between own FundingTraders Pro accounts and from own external broker or firm accounts into FundingTraders Pro | Copying accounts owned by other traders and sharing signals are prohibited. Coordinated or mirrored trading across different owners is prohibited. EA permission is narrower than copier permission | MT5 is a possible MT4/MT5 copier candidate. TradeLocker is not supported |
 | BrightFunded | Copying is permissible across BrightFunded, evaluation-firm, and retail-brokerage accounts when every account is held by the same person | Copying relatives, friends, customers, other traders, signal groups, or managed accounts is prohibited. Similarity detection can trigger manual review. Third-party copier compatibility is not guaranteed | Eligible non-US and non-UAE MT5 is a possible MT4/MT5 copier candidate. DXTrade and cTrader are outside MT4/MT5 scope. MT5 is unavailable in the US or UAE |
 | FunderPro | General rules permit copy trading tools or signal mirroring only between accounts personally owned by the same trader | Copying other users, external signal services, and trader copying networks is prohibited. Instant rules separately prohibit replication across multiple accounts | MT5 is a possible MT4/MT5 copier candidate. cTrader and TradeLocker are outside MT4/MT5 scope, and MT5 services are not intended for US citizens or residents |
+| Audacity Capital | Copy trading is allowed between own Audacity accounts, and copying from an external account is allowed only when that account belongs to the trader | Third-party copying and third-party account management are prohibited. Public EA wording is ownership-based and narrow | MT5 is a possible MT4/MT5 copier candidate. DXtrade is outside MT4/MT5 scope, and US residents are directed toward DXTrade where permitted |
 
 ## FTMO: Futures and CFD products are different
 
@@ -170,6 +171,14 @@ Copying other users, external signal services, and trader copying networks is pr
 
 FunderPro offers MT5, cTrader, and TradeLocker. Only MT5 is a possible MT4/MT5 copier candidate. VPN and VPS use is permitted within jurisdictional limits. EA ownership, allocation caps, regional restrictions, and cross-account hedging rules remain separate.
 
+## Audacity Capital: own-account copying yes, but hosted automation needs verification
+
+Audacity Capital publicly allows copy trading between a trader's own Audacity accounts. Copying from an external account is allowed only when that external account belongs to the trader. Third-party copying and third-party account management are prohibited.
+
+The automation and server rules are separate. Audacity says only personally developed EAs are permitted, VPN use is generally prohibited, and VPS use is permitted for EAs when it does not create server abuse. A hosted copier should not be assumed compliant merely because own-account copying is allowed.
+
+MT5 is the only possible MT4/MT5 copier candidate. DXtrade is outside that scope. US residents are directed toward DXTrade where permitted, so they have no clear MT5 copier fit. Automation is also prohibited in the free competition.
+
 ## Operational checklist before connecting any copier
 
 Record these facts before copying:
@@ -212,6 +221,7 @@ Useful public references:
 - [FundingTraders copy trading rules](https://mentor.tickwire.io/fundingtraders-copy-trading-rules)
 - [BrightFunded copy trading rules](https://mentor.tickwire.io/brightfunded-copy-trading-rules)
 - [FunderPro copy trading rules](https://mentor.tickwire.io/funderpro-copy-trading-rules)
+- [Audacity Capital copy trading rules](https://mentor.tickwire.io/audacity-capital-copy-trading-rules)
 - [Prop firm drawdown calculator](https://mentor.tickwire.io/prop-firm-drawdown-calculator)
 - [Copy trading lot size calculator](https://mentor.tickwire.io/copy-trading-position-sizing)
 
@@ -274,3 +284,5 @@ Useful public references:
 - [FunderPro VPN and VPS answer](https://support.funderpro.com/en/articles/378005-are-vpn-and-vps-allowed)
 - [FunderPro platform page](https://funderpro.com/trading-platforms/)
 - [FunderPro Instant violations](https://support.funderpro.com/en/articles/527863-instant-trading-rule-violations-prohibited-behavior)
+- [Audacity Capital trading guidelines](https://audacity.capital/knowledge-center/trading-guidelines/)
+- [Audacity Capital funded trader program](https://audacity.capital/funded-trader-program/)
