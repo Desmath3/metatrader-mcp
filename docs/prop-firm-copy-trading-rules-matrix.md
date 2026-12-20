@@ -35,6 +35,7 @@ A technically successful MT4 or MT5 copy does not prove rule permission. A writt
 | BrightFunded | Copying is permissible across BrightFunded, evaluation-firm, and retail-brokerage accounts when every account is held by the same person | Copying relatives, friends, customers, other traders, signal groups, or managed accounts is prohibited. Similarity detection can trigger manual review. Third-party copier compatibility is not guaranteed | Eligible non-US and non-UAE MT5 is a possible MT4/MT5 copier candidate. DXTrade and cTrader are outside MT4/MT5 scope. MT5 is unavailable in the US or UAE |
 | FunderPro | General rules permit copy trading tools or signal mirroring only between accounts personally owned by the same trader | Copying other users, external signal services, and trader copying networks is prohibited. Instant rules separately prohibit replication across multiple accounts | MT5 is a possible MT4/MT5 copier candidate. cTrader and TradeLocker are outside MT4/MT5 scope, and MT5 services are not intended for US citizens or residents |
 | Audacity Capital | Copy trading is allowed between own Audacity accounts, and copying from an external account is allowed only when that account belongs to the trader | Third-party copying and third-party account management are prohibited. Public EA wording is ownership-based and narrow | MT5 is a possible MT4/MT5 copier candidate. DXtrade is outside MT4/MT5 scope, and US residents are directed toward DXTrade where permitted |
+| Blueberry Funded | Copy trading is permitted only between accounts the trader owns, including across platforms. Common copier tools are expressly described as workable for that use | Copying another trader, signal services, third-party management, and accounts the trader does not own are prohibited | MT5 is a possible MT4/MT5 copier candidate. TraderLocker is outside MT4/MT5 scope |
 
 ## FTMO: Futures and CFD products are different
 
@@ -179,6 +180,14 @@ The automation and server rules are separate. Audacity says only personally deve
 
 MT5 is the only possible MT4/MT5 copier candidate. DXtrade is outside that scope. US residents are directed toward DXTrade where permitted, so they have no clear MT5 copier fit. Automation is also prohibited in the free competition.
 
+## Blueberry Funded: explicit same-owner copier tools, with strict IP and EA boundaries
+
+Blueberry Funded publicly says copy trading is permitted only between accounts the trader owns, including across platforms. Its answer expressly names common copy trading tools as workable for that use, including Traders Connect, Duplikum, Social Trader Tools, and CopyFx. Copying another trader, signal services, third-party management, and accounts the trader does not own are prohibited.
+
+The same answer says trade decisions must still be the trader's own. Blueberry does not endorse, support, or troubleshoot copy trading software, and a copier-caused breach remains the trader's responsibility. Synthetic instruments exist only on synthetic accounts, so copying them elsewhere can fail.
+
+MT5 is the only possible MT4/MT5 copier candidate. TraderLocker is outside that scope. VPN or VPS use requires a static IP address, household and device rules are strict, and proprietary EA consent is a separate requirement. Public wording is not equally clear about synthetic-account EA treatment after the October 2026 rule change, so exact synthetic setups need written verification.
+
 ## Operational checklist before connecting any copier
 
 Record these facts before copying:
@@ -222,6 +231,8 @@ Useful public references:
 - [BrightFunded copy trading rules](https://mentor.tickwire.io/brightfunded-copy-trading-rules)
 - [FunderPro copy trading rules](https://mentor.tickwire.io/funderpro-copy-trading-rules)
 - [Audacity Capital copy trading rules](https://mentor.tickwire.io/audacity-capital-copy-trading-rules)
+- [Blueberry Funded copy trading rules](https://mentor.tickwire.io/blueberry-funded-copy-trading-rules)
+- [Prop firms that allow MT5 copy trading](https://mentor.tickwire.io/prop-firms-that-allow-mt5-copy-trading)
 - [Prop firm drawdown calculator](https://mentor.tickwire.io/prop-firm-drawdown-calculator)
 - [Copy trading lot size calculator](https://mentor.tickwire.io/copy-trading-position-sizing)
 
@@ -286,3 +297,8 @@ Useful public references:
 - [FunderPro Instant violations](https://support.funderpro.com/en/articles/527863-instant-trading-rule-violations-prohibited-behavior)
 - [Audacity Capital trading guidelines](https://audacity.capital/knowledge-center/trading-guidelines/)
 - [Audacity Capital funded trader program](https://audacity.capital/funded-trader-program/)
+- [Blueberry copy trading answer](https://help.blueberryfunded.com/en/articles/9550602-am-i-allowed-to-copy-trade)
+- [Blueberry platform downloads](https://help.blueberryfunded.com/en/articles/10741972-platform-downloads)
+- [Blueberry VPN and VPS answer](https://help.blueberryfunded.com/en/articles/9859313-is-vpn-or-vps-allowed)
+- [Blueberry IP rule](https://help.blueberryfunded.com/en/articles/9774387-what-is-your-ip-rule-regarding-multiple-accounts)
+- [Blueberry EA answer](https://help.blueberryfunded.com/en/articles/9550892-do-you-allow-bots-and-ea-expert-advisor-trading)
