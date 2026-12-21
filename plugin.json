@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "tickwire-metatrader",
+  "displayName": "Tickwire for MetaTrader",
+  "version": "1.0.2",
+  "description": "Hosted MetaTrader MT4/MT5 MCP server with REST, WebSocket, idempotent orders and a free sandbox.",
+  "author": {
+    "name": "Tickwire",
+    "url": "https://tickwire.io"
+  },
+  "homepage": "https://tickwire.io/metatrader-mcp-server/",
+  "repository": "https://github.com/Desmath3/metatrader-mcp",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://tickwire.io/legal/privacy/",
+  "termsOfServiceUrl": "https://tickwire.io/legal/terms/",
+  "keywords": [
+    "metatrader",
+    "mt4",
+    "mt5",
+    "trading",
+    "mcp",
+    "api",
+    "ai-agents"
+  ]
+}
