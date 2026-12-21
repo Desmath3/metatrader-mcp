@@ -67,6 +67,19 @@ If an MCP client only runs local stdio servers, use the open-source
 the Tickwire agent API with your scoped agent key, and exposes the same safety
 model. Install it with `uvx tickwire-mcp stdio` or `pip install tickwire-mcp`.
 
+A root [`Dockerfile`](Dockerfile) is also provided for clients and directories that
+inspect or run the stdio server as a container:
+
+```sh
+docker build -t tickwire-mcp .
+docker run --rm -i -e TICKWIRE_AGENT_KEY tickwire-mcp
+```
+
+The container runs as a non-root user and expects the scoped agent key in the
+`TICKWIRE_AGENT_KEY` environment variable. Export it in your shell or provide it
+through your secret manager rather than writing the key into the `docker run`
+command line.
+
 ## What an AI agent can do
 
 | Look | Trade (only with "Look and trade") |
