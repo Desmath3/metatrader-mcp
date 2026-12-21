@@ -5,12 +5,15 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 COPY stdio/ /app/
-RUN pip install --no-cache-dir . \
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends tini \
+    && rm -rf /var/lib/apt/lists/* \
+    && pip install --no-cache-dir . \
     && python -m compileall -q /usr/local/lib/python3.12/site-packages/tickwire_mcp \
     && useradd --system --uid 10001 --home /nonexistent --shell /usr/sbin/nologin tickwire
 
 USER tickwire
-ENTRYPOINT ["tickwire-mcp"]
+ENTRYPOINT ["/usr/bin/tini", "--", "tickwire-mcp"]
 CMD ["stdio"]
 
 LABEL org.opencontainers.image.title="Tickwire MCP server" \
