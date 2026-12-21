@@ -25,7 +25,6 @@ from __future__ import annotations
 
 import argparse
 import asyncio
-import contextlib
 import os
 import shlex
 import sys
@@ -62,8 +61,6 @@ def write_sandbox_env(key: str, account_id: str) -> Path:
     """Store a new sandbox credential without printing it."""
     directory = Path(os.environ.get("TICKWIRE_CREDENTIALS_DIR", Path.home() / ".tickwire"))
     directory.mkdir(mode=0o700, parents=True, exist_ok=True)
-    with contextlib.suppress(OSError):
-        directory.chmod(0o700)
     path = directory / f"moving-average-sandbox-{account_id}.env"
     content = (
         "# Private Tickwire sandbox credential for the moving-average example.\n"
