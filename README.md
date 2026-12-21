@@ -2,7 +2,7 @@
 
 <!-- mcp-name: io.tickwire/metatrader -->
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [![MCP Server](https://img.shields.io/badge/MCP-Server-blue.svg)](https://tickwire.io/metatrader-mcp-server/) [![MetaTrader 4 & 5](https://img.shields.io/badge/MetaTrader-MT4%20%7C%20MT5-green.svg)](https://tickwire.io) [![Hosted API](https://img.shields.io/badge/Hosted-Cloud%20API-orange.svg)](https://tickwire.io)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [![MCP Registry](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fregistry.modelcontextprotocol.io%2Fv0.1%2Fservers%2Fio.tickwire%252Fmetatrader%2Fversions%2Flatest&query=%24.server.version&label=MCP%20Registry&logo=modelcontextprotocol)](https://registry.modelcontextprotocol.io/?q=io.tickwire%2Fmetatrader) [![MCP Server](https://img.shields.io/badge/MCP-Server-blue.svg)](https://tickwire.io/metatrader-mcp-server/) [![MetaTrader 4 & 5](https://img.shields.io/badge/MetaTrader-MT4%20%7C%20MT5-green.svg)](https://tickwire.io) [![Hosted API](https://img.shields.io/badge/Hosted-Cloud%20API-orange.svg)](https://tickwire.io)
 
 
 Connect Claude, ChatGPT, Gemini, Codex, Cursor, VS Code or your own trading bot to a
