@@ -42,6 +42,7 @@ https://api.tickwire.io/mcp
 ## Technical guides
 
 - [MetaTrader algorithmic trading execution safety](docs/algorithmic-trading-execution-safety.md): truthful health, idempotency keys, unknown outcomes, pre-trade hooks, audit evidence, sandbox failure modes, and safe retries.
+- [MetaTrader algorithmic trading API example in Python](docs/algorithmic-trading-bot-example.md): a runnable MT4 and MT5 moving-average sandbox bot with streaming, health checks, stable idempotency keys, and safe handling of unknown outcomes.
 - [Build a MetaTrader trade copier architecture](docs/copy-trading-architecture.md): sizing, symbol conversion, netting and hedging, idempotency, failure states, risk controls, and audit evidence.
 - [MetaTrader copy trading lot sizing formulas](docs/copy-trading-lot-sizing.md): fixed lot, multiplier, balance, equity, risk percent, contract conversion, broker limits, and worked examples.
 - [MetaTrader copy trading slippage measurement](docs/copy-trading-slippage-measurement.md): signed entry and exit formulas, pip and monetary conversion, spread handling, latency sensitivity, distributions, edge cases, and evidence fields.
@@ -380,6 +381,15 @@ but the order filled), `1032` (outcome unknown), `1019` (rejected, no money),
 ```sh
 python3 python/quickstart.py
 ```
+
+For a fuller algorithmic trading example, [`examples/moving-average-bot/moving_average_bot.py`](examples/moving-average-bot/moving_average_bot.py) streams sandbox quotes, waits for synchronization, checks health, acts on a moving-average crossover, uses stable idempotency keys, and stops after an unknown outcome:
+
+```sh
+pip install -r examples/moving-average-bot/requirements.txt
+python3 examples/moving-average-bot/moving_average_bot.py --platform mt5 --symbol EURUSD
+```
+
+See the [algorithmic trading API example guide](docs/algorithmic-trading-bot-example.md) before running it.
 
 ### TypeScript
 

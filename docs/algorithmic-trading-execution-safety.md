@@ -141,6 +141,7 @@ Treat read requests and trading mutations differently. A retry policy that works
 Use these public examples and SDKs as starting points before connecting a real broker account:
 
 - [`python/quickstart.py`](../python/quickstart.py): zero-dependency Python sandbox quickstart that waits for `CONNECTED`, sends an order with `Idempotency-Key`, `X-Actor`, and `X-Reason`, branches on `unknown` without retrying, and closes the position.
+- [`examples/moving-average-bot/moving_average_bot.py`](../examples/moving-average-bot/moving_average_bot.py): runnable MT4 and MT5 algorithmic trading example using the Python SDK, synchronized quote streaming, evidence-based health checks, stable idempotency keys, and explicit `unknown` handling. Its walkthrough is in [`docs/algorithmic-trading-bot-example.md`](algorithmic-trading-bot-example.md).
 - [`typescript/quickstart.ts`](../typescript/quickstart.ts): zero-dependency Node 18+ TypeScript sandbox quickstart implementing the same safety checks with built-in `fetch`.
 - [`stdio/tickwire_mcp/idempotency.py`](../stdio/tickwire_mcp/idempotency.py): reference implementation of client-supplied and sliding-window derived idempotency keys in `tickwire-mcp`.
 - [Tickwire Python SDK](https://tickwire.io/docs/sdk-python/) (`pip install tickwire`): typed sync and async clients with automatic `Idempotency-Key`, `X-Actor`, and `X-Reason` headers, safe read/mutation retry budgets, `OutcomeUnknown` exceptions on lost replies, resumable WebSocket streams, and HMAC webhook verification.
