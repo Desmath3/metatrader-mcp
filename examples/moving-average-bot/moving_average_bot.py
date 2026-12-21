@@ -59,7 +59,7 @@ def parse_args() -> argparse.Namespace:
 
 def write_sandbox_env(key: str, account_id: str) -> Path:
     """Store a new sandbox credential without printing it."""
-    directory = Path(os.environ.get("TICKWIRE_CREDENTIALS_DIR", Path.home() / ".tickwire"))
+    directory = Path(os.environ.get("TICKWIRE_CREDENTIALS_DIR", Path.home() / ".tickwire")).expanduser().resolve()
     directory.mkdir(mode=0o700, parents=True, exist_ok=True)
     path = directory / f"moving-average-sandbox-{account_id}.env"
     content = (
