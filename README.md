@@ -26,6 +26,14 @@ https://api.tickwire.io/mcp
 - Free sandbox: https://tickwire.io/docs/sandbox/
 - Pricing: https://tickwire.io/pricing/ (7-day free trial, then from $12 per account a month)
 
+## Evidence and comparisons
+
+- [How we built the MetaTrader API](https://dev.to/desmath3/how-we-built-a-metatrader-api-for-mt4-and-mt5-with-rest-websocket-mcp-and-ai-agents-fmd): DEV technical article covering REST, WebSocket, MCP, AI agents, idempotency, sandbox testing and dedicated static IPv4 egress.
+- [MetaTrader pre-trade hook guide](https://tickwire.io/blog/write-a-pre-trade-hook/): signed allow, deny and hold decisions for AI trading agents, with FastAPI example code.
+- [Dedicated IP for MetaTrader](https://tickwire.io/metatrader-dedicated-ip/): fixed static IPv4 egress for broker and prop-firm whitelists, with truthful reassignment and failover boundaries.
+- [Copy trading API](https://tickwire.io/copy-trading-api/): build an authorised MT4 or MT5 copier with streaming, batch orders and audit evidence.
+- [Provider comparisons](https://tickwire.io/compare/): sourced, factual comparisons with other hosted MetaTrader API approaches.
+
 ## Built with Tickwire
 
 [Tickwire Mentor](https://mentor.tickwire.io) uses Tickwire's cloud MetaTrader connectivity for white-label MT4 and MT5 copy trading portals for trading mentors, academies, and signal communities. Public launch is scheduled for 5 January 2027. Its [free copy trading tools](https://mentor.tickwire.io/copy-trading-tools) are already public and require no signup or broker connection:
