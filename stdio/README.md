@@ -12,6 +12,8 @@ comes back with a truthful outcome (`applied`, `no_change`, `rejected`,
 
 It is a thin client of the Tickwire agent API and never talks to terminals
 directly. Full guide: [tickwire.io/ai-agents](https://tickwire.io/ai-agents/).
+The public repository includes a runnable MT4/MT5 moving-average sandbox bot in
+[`examples/moving-average-bot`](https://github.com/Desmath3/metatrader-mcp/tree/main/examples/moving-average-bot).
 
 ## Install
 
