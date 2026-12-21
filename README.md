@@ -55,9 +55,10 @@ https://api.tickwire.io/mcp
 
 ## Glama MCP listing
 
-Tickwire is listed on Glama as an ownership-verified hosted MCP server:
+Tickwire is listed on Glama as an ownership-verified hosted MCP connector:
 [Tickwire for MetaTrader 4 and 5](https://glama.ai/mcp/connectors/io.tickwire/metatrader).
-The listing shows the live tools, health status, transport, and Glama's quality review, so users and AI-tooling directories can inspect the server before connecting.
+The installable stdio package also has a [Glama MCP server listing](https://glama.ai/mcp/servers/Desmath3/metatrader-mcp).
+The listings show the live tools, health status, transport, and Glama's quality review, so users and AI-tooling directories can inspect the server before connecting.
 
 ## Optional local stdio server
 
