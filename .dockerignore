@@ -1,0 +1,13 @@
+.git
+.github
+docs
+examples
+mcp-config
+python
+typescript
+stdio/.pytest_cache
+stdio/dist
+stdio/tickwire_mcp.egg-info
+stdio/tests
+**/__pycache__
+**/*.pyc
