@@ -72,11 +72,13 @@ inspect or run the stdio server as a container:
 
 ```sh
 docker build -t tickwire-mcp .
-docker run --rm -i -e TICKWIRE_AGENT_KEY=twag_your_key tickwire-mcp
+docker run --rm -i -e TICKWIRE_AGENT_KEY tickwire-mcp
 ```
 
 The container runs as a non-root user and expects the scoped agent key in the
-`TICKWIRE_AGENT_KEY` environment variable.
+`TICKWIRE_AGENT_KEY` environment variable. Export it in your shell or provide it
+through your secret manager rather than writing the key into the `docker run`
+command line.
 
 ## What an AI agent can do
 
