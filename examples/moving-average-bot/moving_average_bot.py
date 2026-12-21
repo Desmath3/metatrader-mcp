@@ -27,6 +27,7 @@ import argparse
 import asyncio
 import os
 import shlex
+import stat
 import sys
 import time
 from collections import deque
@@ -59,17 +60,22 @@ def parse_args() -> argparse.Namespace:
 
 def write_sandbox_env(key: str, account_id: str) -> Path:
     """Store a new sandbox credential without printing it."""
-    directory = Path(os.environ.get("TICKWIRE_CREDENTIALS_DIR", Path.home() / ".tickwire")).expanduser().resolve()
+    directory = Path.home() / ".tickwire"
+    if directory.is_symlink():
+        raise RuntimeError(f"refusing to write a credential through symlinked directory {directory}")
     directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+    directory_stat = directory.stat()
+    if directory_stat.st_uid != os.getuid():
+        raise RuntimeError(f"refusing to write a credential in {directory} because it is not owned by this user")
+    if stat.S_IMODE(directory_stat.st_mode) != 0o700:
+        directory.chmod(0o700)
     path = directory / f"moving-average-sandbox-{account_id}.env"
     content = (
         "# Private Tickwire sandbox credential for the moving-average example.\n"
         f"TICKWIRE_SANDBOX_KEY={shlex.quote(key)}\n"
         f"TICKWIRE_ACCOUNT_ID={shlex.quote(account_id)}\n"
     )
-    if path.exists():
-        path.chmod(0o600)
-    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | getattr(os, "O_NOFOLLOW", 0), 0o600)
     with os.fdopen(fd, "w", encoding="utf-8") as handle:
         handle.write(content)
     path.chmod(0o600)
