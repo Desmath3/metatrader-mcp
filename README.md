@@ -68,6 +68,11 @@ Tickwire is listed on Glama as an ownership-verified hosted MCP connector:
 The installable stdio package also has a [Glama MCP server listing](https://glama.ai/mcp/servers/Desmath3/metatrader-mcp).
 The listings show the live tools, health status, transport, and Glama's quality review, so users and AI-tooling directories can inspect the server before connecting.
 
+## Public API directories
+
+- [RapidAPI Hub listing](https://rapidapi.com/Desmath3/api/tickwire-metatrader-api): public endpoint catalog, free $0 Basic plan, sandbox quickstart, safety documentation and health status.
+- [Postman API Network workspace](https://www.postman.com/desmath3-5514357/tickwire-metatrader-api/overview): public quickstart collection with keyless sandbox examples, placeholder credentials, OpenAPI links and safe AI-agent guidance.
+
 ## Optional local stdio server
 
 Most apps can connect directly to the hosted streamable HTTP endpoint above.
