@@ -162,7 +162,13 @@ These steps follow OpenAI's documentation.
 
 ### Gemini CLI
 
-Gemini CLI supports remote MCP servers over Streamable HTTP. For the interactive OAuth path, put this in `~/.gemini/settings.json` and sign in when Gemini CLI asks:
+Gemini CLI supports remote MCP servers over Streamable HTTP. The fastest setup is the extension:
+
+```bash
+gemini extensions install https://github.com/Desmath3/metatrader-mcp
+```
+
+The extension uses the hosted server at `https://api.tickwire.io/mcp` and Gemini CLI's normal OAuth sign-in flow. For manual setup, put this in `~/.gemini/settings.json` and sign in when Gemini CLI asks:
 
 ```json
 {

@@ -1,0 +1,10 @@
+{
+  "name": "tickwire-metatrader",
+  "version": "1.0.2",
+  "description": "Connect Gemini CLI to hosted MetaTrader 4 and 5 accounts through Tickwire's remote MCP server.",
+  "mcpServers": {
+    "tickwire": {
+      "httpUrl": "https://api.tickwire.io/mcp"
+    }
+  }
+}
