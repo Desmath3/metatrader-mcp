@@ -40,7 +40,7 @@ On the first run the script creates an anonymous sandbox and writes its credenti
 set -a; . ~/.tickwire/moving-average-sandbox-<account-id>.env; set +a
 ```
 
-The file is created with owner-only permissions. Do not commit it or paste it into logs.
+On Linux and macOS the file is created with owner-only permissions. On Windows it stays in the user profile, whose normal access control is already user-scoped. Do not commit it or paste it into logs. On Windows, open the file and set the two variables in your shell rather than using the POSIX `set -a` command.
 
 The default run waits up to 300 seconds and stops after the first crossover signal. Sandbox quotes move about once a second, but a crossover is market-dependent and is not guaranteed within that window.
 
