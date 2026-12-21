@@ -41,6 +41,7 @@ https://api.tickwire.io/mcp
 
 ## Technical guides
 
+- [MetaTrader algorithmic trading execution safety](docs/algorithmic-trading-execution-safety.md): truthful health, idempotency keys, unknown outcomes, pre-trade hooks, audit evidence, sandbox failure modes, and safe retries.
 - [Build a MetaTrader trade copier architecture](docs/copy-trading-architecture.md): sizing, symbol conversion, netting and hedging, idempotency, failure states, risk controls, and audit evidence.
 - [MetaTrader copy trading lot sizing formulas](docs/copy-trading-lot-sizing.md): fixed lot, multiplier, balance, equity, risk percent, contract conversion, broker limits, and worked examples.
 - [MetaTrader copy trading slippage measurement](docs/copy-trading-slippage-measurement.md): signed entry and exit formulas, pip and monetary conversion, spread handling, latency sensitivity, distributions, edge cases, and evidence fields.
