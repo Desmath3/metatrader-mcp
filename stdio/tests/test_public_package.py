@@ -9,6 +9,8 @@ from tickwire_mcp.idempotency import IdempotencyKeys
 def test_package_version_and_server_factory_are_public():
     assert tickwire_mcp.__version__ == version("tickwire-mcp")
     assert callable(tickwire_mcp.build_server)
+    server = tickwire_mcp.build_server(lambda ctx: None)
+    assert server.version == tickwire_mcp.__version__
 
 
 def test_module_help_runs_without_credentials():

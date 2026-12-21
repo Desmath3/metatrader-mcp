@@ -25,6 +25,7 @@ from mcp.server.mcpserver import Context, MCPServer
 from mcp.types import CallToolResult, TextContent, ToolAnnotations
 from pydantic import Field
 
+from . import __version__
 from .api import TickwireApi
 from .docs_search import DocsIndex
 from .idempotency import IdempotencyKeys
@@ -135,7 +136,7 @@ def build_server(api_factory: ApiFactory, *, keys: IdempotencyKeys | None = None
     for hosted HTTP)."""
     keys = keys or IdempotencyKeys(float(os.environ.get("TICKWIRE_MCP_IDEMPOTENCY_WINDOW_S", 60)))
     server = MCPServer(name=name, title="Tickwire (MT4/MT5)", instructions=INSTRUCTIONS,
-                       version="0.1.1")
+                       version=__version__)
     read = ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True,
                            open_world_hint=True)
     write = ToolAnnotations(read_only_hint=False, destructive_hint=True, idempotent_hint=True,
