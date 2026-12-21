@@ -13,10 +13,10 @@ Install and run with Python 3.11 or newer:
     pip install tickwire
     python3 examples/moving-average-bot/moving_average_bot.py
 
-By default the script creates a free anonymous MT5 sandbox account. To reuse one:
-
-    export TICKWIRE_SANDBOX_KEY=twsk_...
-    export TICKWIRE_ACCOUNT_ID=acc_...
+By default the script creates a free anonymous MT5 sandbox account and writes
+its credential to a private file under `~/.tickwire/`. The credential is never
+printed. To reuse it, export `TICKWIRE_SANDBOX_KEY` and `TICKWIRE_ACCOUNT_ID`
+from that file in your shell.
 
 Docs: https://tickwire.io/docs/sandbox/
 """
@@ -25,10 +25,13 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import contextlib
 import os
+import shlex
 import sys
 import time
 from collections import deque
+from pathlib import Path
 from typing import Any
 
 from tickwire import AsyncTickwire, sandbox_signup
@@ -54,6 +57,27 @@ def parse_args() -> argparse.Namespace:
     return args
 
 
+def write_sandbox_env(key: str, account_id: str) -> Path:
+    """Store a new sandbox credential without printing it."""
+    directory = Path(os.environ.get("TICKWIRE_CREDENTIALS_DIR", Path.home() / ".tickwire"))
+    directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+    with contextlib.suppress(OSError):
+        directory.chmod(0o700)
+    path = directory / f"moving-average-sandbox-{account_id}.env"
+    content = (
+        "# Private Tickwire sandbox credential for the moving-average example.\n"
+        f"TICKWIRE_SANDBOX_KEY={shlex.quote(key)}\n"
+        f"TICKWIRE_ACCOUNT_ID={shlex.quote(account_id)}\n"
+    )
+    if path.exists():
+        path.chmod(0o600)
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as handle:
+        handle.write(content)
+    path.chmod(0o600)
+    return path
+
+
 def sandbox_credentials(platform: str) -> tuple[str, str]:
     """Return a sandbox key and account id, creating an anonymous sandbox if needed."""
     key = os.environ.get("TICKWIRE_SANDBOX_KEY")
@@ -68,9 +92,10 @@ def sandbox_credentials(platform: str) -> tuple[str, str]:
     created = sandbox_signup(API, platform=platform)
     key = created["apiKey"]
     account_id = created["account"]["id"]
-    print("Created a free sandbox account. Reuse it with:")
-    print(f"  export TICKWIRE_SANDBOX_KEY={key}")
-    print(f"  export TICKWIRE_ACCOUNT_ID={account_id}")
+    path = write_sandbox_env(key, account_id)
+    print(f"Created a free sandbox account. Its private credential file is {path}.")
+    print("Reuse it in this shell with:")
+    print(f"  set -a; . {shlex.quote(str(path))}; set +a")
     return key, account_id
 
 

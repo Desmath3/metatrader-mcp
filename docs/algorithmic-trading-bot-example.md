@@ -34,12 +34,13 @@ pip install -r examples/moving-average-bot/requirements.txt
 python3 examples/moving-average-bot/moving_average_bot.py --platform mt5 --symbol EURUSD
 ```
 
-On the first run the script creates an anonymous sandbox and prints two environment variables. Save them if you want to reuse the same simulated account:
+On the first run the script creates an anonymous sandbox and writes its credential to a private file under `~/.tickwire/`. The full key is never printed. Load it into this shell if you want to reuse the same simulated account:
 
 ```sh
-export TICKWIRE_SANDBOX_KEY=twsk_...
-export TICKWIRE_ACCOUNT_ID=acc_...
+set -a; . ~/.tickwire/moving-average-sandbox-<account-id>.env; set +a
 ```
+
+The file is created with owner-only permissions. Do not commit it or paste it into logs.
 
 The default run waits up to 300 seconds and stops after the first crossover signal. Sandbox quotes move about once a second, but a crossover is market-dependent and is not guaranteed within that window.
 
