@@ -75,7 +75,7 @@ A normal first signal looks like this shape:
 
 ```text
 Connected sandbox acc_.... Streaming EURUSD on mt5.
-Signal 1: buy 0.01 EURUSD; outcome=applied numericCode=10009 key=ma-open-acc_...-EURUSD-42
+Signal 1: buy 0.01 EURUSD; outcome=applied numericCode=10009 key=ma-open-acc_...-EURUSD-session-42
 Close 123456: outcome=applied numericCode=10009
 Finished after 1 signal(s).
 ```
@@ -90,17 +90,21 @@ The bot waits for `/health` to report `healthy` and checks it again before each 
 
 ### One decision gets one idempotency key
 
-The opening key is derived from the account, symbol, and stream sequence:
+The opening key is derived from the account, symbol, stream session, and stream sequence:
 
 ```text
-ma-open-{account_id}-{symbol}-{stream_sequence}
+ma-open-{account_id}-{symbol}-{stream_session}-{stream_sequence}
 ```
 
-A worker that crashes and reprocesses the same stream decision sends the same key. The server returns the first stored result instead of opening a second order.
+A replayed decision within the same stream session reuses the same key, while a new stream session cannot collide with an old key just because its sequence numbers restart. A production bot should also persist its decision journal before sending, so a process crash cannot lose the key.
 
 ### `unknown` stops the automation
 
 If the answer is `unknown`, the order may have executed. The example reads positions for evidence and stops. It never creates a new idempotency key and retries blindly.
+
+### Shutdown waits for in-flight decisions
+
+The example waits for an in-flight trading decision before closing the stream. It then closes the bot-opened sandbox position unless `--no-close-on-exit` was set or the close outcome was not confirmed. A close whose outcome is unknown is not retried blindly either.
 
 ### The example refuses to manage positions it did not open
 

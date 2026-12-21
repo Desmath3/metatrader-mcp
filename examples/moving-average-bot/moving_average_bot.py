@@ -35,6 +35,7 @@ from pathlib import Path
 from typing import Any
 
 from tickwire import AsyncTickwire, sandbox_signup
+from tickwire.errors import OutcomeUnknown
 
 API = os.environ.get("TICKWIRE_API_URL", "https://api.tickwire.io").rstrip("/")
 
@@ -129,129 +130,216 @@ def completed(result: dict[str, Any]) -> bool:
     return result.get("outcome") in {"applied", "partial", "no_change"}
 
 
+def key_part(value: Any, max_length: int = 80) -> str:
+    """Keep an idempotency-key part printable, bounded and portable."""
+    return "".join(
+        ch if ("a" <= ch <= "z" or "A" <= ch <= "Z" or "0" <= ch <= "9" or ch in "-_") else "-"
+        for ch in str(value)
+    )[:max_length]
+
+
+async def position_count_for_report(acc: Any) -> str:
+    try:
+        return str(len(await acc.positions()))
+    except Exception as exc:
+        return f"unreadable ({type(exc).__name__})"
+
+
 async def run_bot(args: argparse.Namespace) -> int:
     key, account_id = sandbox_credentials(args.platform)
     fast: deque[float] = deque(maxlen=args.fast)
     slow: deque[float] = deque(maxlen=args.slow)
     previous_diff: float | None = None
     signal_count = 0
+    decision_count = 0
     stop = asyncio.Event()
     busy = asyncio.Lock()
     bot_position_id: str | None = None
     close_failed = False
+    stream_session_id: str | None = None
+    process_tag = key_part(f"process-{os.getpid()}-{int(time.time())}")
 
     async with AsyncTickwire(API, key, actor="ma-example") as tw:
         acc = tw.account(account_id)
         await wait_until_healthy(acc)
         print(f"Connected sandbox {account_id}. Streaming {args.symbol} on {args.platform}.")
 
-        stream = acc.stream(market_data=[{"symbol": args.symbol, "subscriptions": [{"type": "quotes"}]}])
-        async with stream:
-            await stream.wait_synchronized()
+        def note_stream_session(frame: dict[str, Any], _state: Any) -> None:
+            nonlocal stream_session_id
+            session = frame.get("sessionId")
+            if not isinstance(session, str) and isinstance(frame.get("data"), dict):
+                session = frame["data"].get("sessionId")
+            if isinstance(session, str) and session:
+                stream_session_id = key_part(session)
 
-            async def close_bot_position(seq: int | None, why: str) -> bool:
-                nonlocal bot_position_id, close_failed
-                if not bot_position_id:
-                    return True
-                key_suffix = seq if seq is not None else int(time.time())
+        def mutation_key(kind: str, seq: int | None) -> str:
+            nonlocal decision_count
+            decision_count += 1
+            session = stream_session_id or process_tag
+            sequence = seq if isinstance(seq, int) else f"decision-{decision_count}"
+            return key_part(f"ma-{kind}-{account_id}-{args.symbol}-{session}-{sequence}", 220)
+
+        async def close_bot_position(seq: int | None, why: str) -> bool:
+            nonlocal bot_position_id, close_failed
+            if not bot_position_id:
+                return True
+            close_key = mutation_key("close", seq)
+            try:
                 result = await acc.close_position(
                     bot_position_id,
-                    idempotency_key=f"ma-close-{account_id}-{args.symbol}-{key_suffix}",
+                    idempotency_key=close_key,
                     reason=why,
                 )
-                outcome = result.get("outcome")
-                print(f"Close {bot_position_id}: outcome={outcome} numericCode={result.get('numericCode')}")
-                if completed(result):
-                    bot_position_id = None
-                    return True
+            except OutcomeUnknown as exc:
                 close_failed = True
-                if outcome == "unknown":
-                    positions = await acc.positions()
-                    print(f"Close outcome is unknown. Inspect {len(positions)} positions before any retry. Stopping.")
-                else:
-                    print("Close was not confirmed. Inspect the account before any retry. Stopping.")
+                count = await position_count_for_report(acc)
+                print(
+                    f"Close outcome is unknown for key {close_key}. Inspect {count} positions "
+                    "before any retry. Stopping."
+                )
+                stop.set()
+                return False
+            except asyncio.CancelledError:
+                raise
+            except Exception as exc:
+                close_failed = True
+                print(f"Close call failed before a confirmed outcome ({type(exc).__name__}). Inspect the account. Stopping.")
                 stop.set()
                 return False
 
-            async def on_prices(frame: dict[str, Any], state: Any) -> None:
-                nonlocal previous_diff, signal_count, bot_position_id
-                if stop.is_set() or busy.locked() or not state.synchronized:
-                    return
-                price = state.prices.get(args.symbol)
-                if not price:
-                    return
-                bid = price.get("bid")
-                ask = price.get("ask")
-                if bid is None or ask is None:
-                    return
-                mid = (float(bid) + float(ask)) / 2
-                fast.append(mid)
-                slow.append(mid)
-                if len(slow) < args.slow:
-                    return
+            outcome = result.get("outcome")
+            print(f"Close {bot_position_id}: outcome={outcome} numericCode={result.get('numericCode')}")
+            if completed(result):
+                bot_position_id = None
+                return True
+            close_failed = True
+            if outcome == "unknown":
+                count = await position_count_for_report(acc)
+                print(f"Close outcome is unknown. Inspect {count} positions before any retry. Stopping.")
+            else:
+                print("Close was not confirmed. Inspect the account before any retry. Stopping.")
+            stop.set()
+            return False
 
-                diff = average(fast) - average(slow)
-                if previous_diff is None or diff == 0 or previous_diff == 0 or (diff > 0) == (previous_diff > 0):
-                    previous_diff = diff
-                    return
-                want = "buy" if diff > 0 else "sell"
+        async def on_prices(frame: dict[str, Any], state: Any) -> None:
+            nonlocal previous_diff, signal_count, bot_position_id
+            if stop.is_set() or busy.locked() or not state.synchronized:
+                return
+            price = state.prices.get(args.symbol)
+            if not price:
+                return
+            bid = price.get("bid")
+            ask = price.get("ask")
+            if bid is None or ask is None:
+                return
+            mid = (float(bid) + float(ask)) / 2
+            fast.append(mid)
+            slow.append(mid)
+            if len(slow) < args.slow:
+                return
+
+            diff = average(fast) - average(slow)
+            if previous_diff is None or diff == 0 or previous_diff == 0 or (diff > 0) == (previous_diff > 0):
                 previous_diff = diff
+                return
+            want = "buy" if diff > 0 else "sell"
+            previous_diff = diff
 
-                async with busy:
-                    if stop.is_set() or signal_count >= args.max_signals:
-                        stop.set()
-                        return
+            async with busy:
+                if stop.is_set() or signal_count >= args.max_signals:
+                    stop.set()
+                    return
+                try:
                     health = await acc.health()
-                    if health.get("status") != "healthy" or not health.get("trading_enabled", True):
-                        print(f"Skipping crossover because health is {health.get('status')}.")
-                        return
+                except asyncio.CancelledError:
+                    raise
+                except Exception as exc:
+                    print(f"Stopping because health could not be verified ({type(exc).__name__}).")
+                    stop.set()
+                    return
+                if health.get("status") != "healthy" or not health.get("trading_enabled", True):
+                    print(f"Skipping crossover because health is {health.get('status')}.")
+                    return
 
-                    seq = frame.get("seq")
-                    mine = [p for p in state.positions.values() if p.get("symbol") == args.symbol]
-                    current = position_side(mine[0]) if mine else None
-                    if current == want:
-                        return
-                    if mine and not bot_position_id:
-                        print(f"Skipping crossover because {args.symbol} already has a position this example did not open.")
-                        return
-                    if bot_position_id and not await close_bot_position(seq, "moving-average direction flip"):
-                        return
+                seq = frame.get("seq") if isinstance(frame.get("seq"), int) else None
+                mine = [p for p in state.positions.values() if p.get("symbol") == args.symbol]
+                current = position_side(mine[0]) if mine else None
+                if current == want:
+                    return
+                if mine and not bot_position_id:
+                    print(f"Skipping crossover because {args.symbol} already has a position this example did not open.")
+                    return
+                if bot_position_id and not await close_bot_position(seq, "moving-average direction flip"):
+                    return
 
-                    action = "ORDER_TYPE_BUY" if want == "buy" else "ORDER_TYPE_SELL"
-                    idem = f"ma-open-{account_id}-{args.symbol}-{seq if seq is not None else int(time.time())}"
+                action = "ORDER_TYPE_BUY" if want == "buy" else "ORDER_TYPE_SELL"
+                idem = mutation_key("open", seq)
+                try:
                     result = await acc.trade(
                         {"actionType": action, "symbol": args.symbol, "volume": args.volume},
                         idempotency_key=idem,
                         reason=f"educational MA crossover {want}",
                     )
-                    outcome = result.get("outcome")
+                except OutcomeUnknown:
                     signal_count += 1
+                    count = await position_count_for_report(acc)
                     print(
-                        f"Signal {signal_count}: {want} {args.volume} {args.symbol}; "
-                        f"outcome={outcome} numericCode={result.get('numericCode')} key={idem}"
+                        f"Order outcome is unknown for key {idem}. Inspect {count} positions "
+                        "before any retry. Stopping."
                     )
-                    if outcome == "unknown":
-                        positions = await acc.positions()
-                        print(f"Order outcome is unknown. Inspect {len(positions)} positions before any retry. Stopping.")
-                        stop.set()
-                        return
-                    if completed(result):
-                        bot_position_id = str(result.get("positionId") or "") or bot_position_id
-                    if signal_count >= args.max_signals:
-                        stop.set()
+                    stop.set()
+                    return
+                except asyncio.CancelledError:
+                    raise
+                except Exception as exc:
+                    print(f"Order call failed before a confirmed outcome ({type(exc).__name__}). Inspect the account. Stopping.")
+                    stop.set()
+                    return
 
-            stream.on("prices", on_prices)
+                outcome = result.get("outcome")
+                signal_count += 1
+                print(
+                    f"Signal {signal_count}: {want} {args.volume} {args.symbol}; "
+                    f"outcome={outcome} numericCode={result.get('numericCode')} key={idem}"
+                )
+                if outcome == "unknown":
+                    count = await position_count_for_report(acc)
+                    print(f"Order outcome is unknown. Inspect {count} positions before any retry. Stopping.")
+                    stop.set()
+                    return
+                if completed(result):
+                    bot_position_id = str(result.get("positionId") or "") or bot_position_id
+                if signal_count >= args.max_signals:
+                    stop.set()
+
+        stream = acc.stream(market_data=[{"symbol": args.symbol, "subscriptions": [{"type": "quotes"}]}])
+        stream.on("subscribed", note_stream_session)
+        stream.on("synchronizationStarted", note_stream_session)
+        try:
             try:
-                await asyncio.wait_for(stop.wait(), timeout=args.max_runtime_seconds)
-            except asyncio.TimeoutError:
-                print(f"No completed signal within {args.max_runtime_seconds:g} seconds.")
-
-        if bot_position_id and close_failed:
-            print(f"Leaving sandbox position {bot_position_id} open because its close outcome was not confirmed.")
-        elif bot_position_id and not args.no_close_on_exit:
-            await close_bot_position(None, "example shutdown cleanup")
-        elif bot_position_id:
-            print(f"Leaving sandbox position {bot_position_id} open because --no-close-on-exit was set.")
+                await stream.start()
+                await stream.wait_synchronized()
+                stream.on("prices", on_prices)
+                try:
+                    await asyncio.wait_for(stop.wait(), timeout=args.max_runtime_seconds)
+                except asyncio.TimeoutError:
+                    print(f"No completed signal within {args.max_runtime_seconds:g} seconds.")
+            finally:
+                if busy.locked():
+                    print("Waiting for the in-flight trading decision to finish before shutdown.")
+                    async with busy:
+                        pass
+                try:
+                    await stream.close()
+                except Exception as exc:
+                    print(f"Stream close failed ({type(exc).__name__}); continuing with account cleanup.")
+        finally:
+            if bot_position_id and close_failed:
+                print(f"Leaving sandbox position {bot_position_id} open because its close outcome was not confirmed.")
+            elif bot_position_id and not args.no_close_on_exit:
+                await close_bot_position(None, "example shutdown cleanup")
+            elif bot_position_id:
+                print(f"Leaving sandbox position {bot_position_id} open because --no-close-on-exit was set.")
 
     print(f"Finished after {signal_count} signal(s).")
     return 0
