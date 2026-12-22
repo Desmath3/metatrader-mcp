@@ -1,0 +1,36 @@
+{
+  "name": "tickwire-metatrader",
+  "displayName": "Tickwire for MetaTrader",
+  "version": "1.0.2",
+  "minClientVersions": {
+    "cursor": "3.13.0"
+  },
+  "description": "Connect Cursor to authorized MetaTrader 4 and 5 accounts for market data, account reads, audit evidence and explicitly approved trading inside scoped permissions.",
+  "author": {
+    "name": "Tickwire",
+    "email": "hello@tickwire.io"
+  },
+  "homepage": "https://tickwire.io/metatrader-mcp-server/",
+  "repository": "https://github.com/Desmath3/metatrader-mcp",
+  "license": "MIT",
+  "logo": "assets/tickwire-icon.svg",
+  "keywords": [
+    "metatrader",
+    "mt4",
+    "mt5",
+    "trading",
+    "forex",
+    "mcp",
+    "ai-agents"
+  ],
+  "category": "finance-and-legal",
+  "tags": [
+    "metatrader",
+    "trading",
+    "finance",
+    "mcp",
+    "ai-agents"
+  ],
+  "mcpServers": "./cursor-mcp.json",
+  "skills": "./skills/"
+}
