@@ -49,15 +49,18 @@ Machine-readable references:
 
 ## Safe test setup
 
-Use the free sandbox before any live account. For direct REST experiments, this keyless call creates a restricted sandbox key and one simulated account:
+Use the free sandbox before any live account. For direct REST experiments, this keyless signup creates a restricted sandbox key and one simulated account. Keep the returned key in a shell variable or secret store without printing it:
 
 ```bash
-curl -X POST https://api.tickwire.io/v1/sandbox/signup \
+signup_json=$(curl -fsS -X POST https://api.tickwire.io/v1/sandbox/signup \
   -H 'content-type: application/json' \
-  -d '{"platform":"mt5"}'
+  -d '{"platform":"mt5"}')
+TICKWIRE_SANDBOX_KEY=$(python3 -c 'import json,sys; print(json.load(sys.stdin)["apiKey"])' <<<"$signup_json")
+export TICKWIRE_SANDBOX_KEY
+unset signup_json
 ```
 
-Use `"mt4"` for MT4. Anonymous sandbox keys are restricted. They can manage sandbox accounts, trade, stream and read, but cannot create agent keys, webhooks or hooks.
+Use `"mt4"` for MT4. Do not echo, log or commit `TICKWIRE_SANDBOX_KEY`. Anonymous sandbox keys are restricted. They can manage sandbox accounts, trade, stream and read, but cannot create agent keys, webhooks or hooks.
 
 For end-to-end MCP testing with agent keys, use the dashboard sandbox from a Tickwire account and create a scoped sandbox agent key there. Keep it read-only unless a person deliberately enables trading for a test.
 
