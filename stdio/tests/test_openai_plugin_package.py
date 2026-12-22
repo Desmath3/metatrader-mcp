@@ -33,6 +33,26 @@ def test_openai_plugin_manifest_is_submission_ready_shape():
     assert (ROOT / openai["onboardingSkill"]).is_file()
 
 
+def test_onboarding_skill_metadata_stays_portable():
+    text = (ROOT / "skills" / "tickwire-metatrader" / "SKILL.md").read_text(encoding="utf-8")
+    frontmatter = text.split("---", 2)[1]
+    in_metadata = False
+    metadata_keys = []
+    for line in frontmatter.splitlines():
+        if not line.strip():
+            continue
+        indent = len(line) - len(line.lstrip())
+        if indent == 0:
+            in_metadata = line.startswith("metadata:")
+            continue
+        if in_metadata:
+            assert indent == 2, f"nested Agent Skills metadata is not portable: {line}"
+            key, sep, value = line.strip().partition(":")
+            assert sep and value.strip(), f"metadata value must be a string: {line}"
+            metadata_keys.append(key)
+    assert "homepage" in metadata_keys
+
+
 def test_openai_review_cases_have_required_shape_and_no_credentials():
     review = load("plugin.json")["extensions"]["com.openai"]["review"]
     cases = review["test_cases"]
