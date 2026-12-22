@@ -73,6 +73,10 @@ The listings show the live tools, health status, transport, and Glama's quality 
 - [RapidAPI Hub listing](https://rapidapi.com/Desmath3/api/tickwire-metatrader-api): public endpoint catalog, free $0 Basic plan, sandbox quickstart, safety documentation and health status.
 - [Postman API Network workspace](https://www.postman.com/desmath3-5514357/tickwire-metatrader-api/overview): public quickstart collection with keyless sandbox examples, placeholder credentials, OpenAPI links and safe AI-agent guidance.
 
+## Portable agent skill
+
+[`skills/tickwire-metatrader`](skills/tickwire-metatrader/) is the source of the portable OpenClaw and Agent Skills instruction pack. It teaches agents how to connect to the hosted MCP server or REST API, test in the sandbox, use scoped access, handle idempotency and treat unknown trade outcomes safely.
+
 ## Optional local stdio server
 
 Most apps can connect directly to the hosted streamable HTTP endpoint above.
