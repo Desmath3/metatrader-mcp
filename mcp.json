@@ -3,7 +3,25 @@
   "mcpServers": {
     "tickwire-metatrader": {
       "type": "streamable-http",
-      "url": "https://api.tickwire.io/mcp"
+      "url": "https://api.tickwire.io/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://api.tickwire.io/oauth/authorize",
+            "tokenUrl": "https://api.tickwire.io/oauth/token",
+            "registrationUrl": "https://api.tickwire.io/oauth/register",
+            "client": {
+              "mode": "dcr"
+            },
+            "baseScopes": [
+              "tickwire.read",
+              "tickwire.trade"
+            ],
+            "resource": "https://api.tickwire.io/mcp"
+          }
+        }
+      }
     }
   }
 }

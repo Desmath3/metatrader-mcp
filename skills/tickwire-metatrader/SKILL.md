@@ -2,12 +2,8 @@
 name: tickwire-metatrader
 description: Use Tickwire's hosted MetaTrader 4 and 5 MCP server or REST API safely for account data, market data and explicitly approved trading.
 metadata:
-  openclaw:
-    homepage: https://tickwire.io/metatrader-mcp-server/
-    envVars:
-      - name: TICKWIRE_AGENT_KEY
-        required: false
-        description: Scoped Tickwire agent key for local stdio MCP or direct agent API use. Prefer OAuth on the hosted remote MCP server when the client supports it.
+  homepage: https://tickwire.io/metatrader-mcp-server/
+  optional-env-vars: TICKWIRE_AGENT_KEY
 ---
 
 # Tickwire for MetaTrader
