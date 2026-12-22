@@ -74,6 +74,8 @@ Every trading or account-changing API call needs these headers:
 
 A retry with the same idempotency key and same body is protected while Tickwire retains the replay record. It returns the first result and never creates a second broker action during that retention window. `/v1` and account-management replay records are retained for 24 hours, up to 10,000 stored results per credential. Never reuse an old key for a separate action, and never treat replay protection as permanent. A new key means a new intended action.
 
+When a trading MCP tool accepts `client_request_id`, pass a unique one for every distinct intended action. Without it, the stdio server derives a key from the normalized arguments inside a 60-second window. Two intentionally identical orders in that window can therefore collapse into one, with the second call returning the first result instead of placing the second order.
+
 ## Outcomes
 
 Every trading result has an outcome. Treat them exactly:
