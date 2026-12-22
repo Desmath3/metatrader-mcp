@@ -1,7 +1,6 @@
 ---
 name: tickwire-metatrader
 description: Use Tickwire's hosted MetaTrader 4 and 5 MCP server or REST API safely for account data, market data and explicitly approved trading.
-version: 1.0.0
 metadata:
   openclaw:
     homepage: https://tickwire.io/metatrader-mcp-server/
