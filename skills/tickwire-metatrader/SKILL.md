@@ -72,7 +72,7 @@ Every trading or account-changing API call needs these headers:
 - `X-Actor`: a short label for the actor, such as `openclaw-agent`.
 - `X-Reason`: one short line explaining why the action is being attempted.
 
-A retry with the same idempotency key and same body is safe. It returns the first result and never creates a second broker action. A new key means a new intended action.
+A retry with the same idempotency key and same body is protected while Tickwire retains the replay record. It returns the first result and never creates a second broker action during that retention window. `/v1` and account-management replay records are retained for 24 hours, up to 10,000 stored results per credential. Never reuse an old key for a separate action, and never treat replay protection as permanent. A new key means a new intended action.
 
 ## Outcomes
 
