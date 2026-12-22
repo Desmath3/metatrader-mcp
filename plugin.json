@@ -27,7 +27,7 @@
     "com.openai": {
       "interface": {
         "displayName": "Tickwire for MetaTrader",
-        "shortDescription": "Connect AI agents to MT4 and MT5 accounts",
+        "shortDescription": "Connect AI to MT4 and MT5",
         "longDescription": "Connect ChatGPT or Codex to authorized MetaTrader 4 and MetaTrader 5 accounts through Tickwire's hosted MCP server. Read account state, inspect positions, inspect market data and place explicitly approved trades with scoped access, idempotency, kill switches, audit evidence and pre-trade hook controls. Tickwire is trading infrastructure, not a broker and not a source of financial advice.",
         "developerName": "Tickwire",
         "category": "Developer Tools",

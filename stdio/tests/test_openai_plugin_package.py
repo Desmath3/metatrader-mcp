@@ -23,6 +23,9 @@ def test_openai_plugin_manifest_is_submission_ready_shape():
     for field in ("displayName", "shortDescription", "longDescription", "developerName", "category",
                   "capabilities", "websiteURL", "supportURL", "privacyPolicyURL", "termsOfServiceURL"):
         assert interface[field], field
+    assert len(interface["displayName"]) <= 30
+    assert len(interface["shortDescription"]) <= 30
+    assert len(interface["longDescription"]) <= 4000
     assert len(interface["defaultPrompt"]) <= 3
     assert all(len(prompt) <= 128 for prompt in interface["defaultPrompt"])
     assert (ROOT / interface["composerIcon"]).is_file()
