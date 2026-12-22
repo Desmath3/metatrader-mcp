@@ -77,6 +77,16 @@ The listings show the live tools, health status, transport, and Glama's quality 
 
 [`skills/tickwire-metatrader`](skills/tickwire-metatrader/) is the source of the portable OpenClaw and Agent Skills instruction pack. It teaches agents how to connect to the hosted MCP server or REST API, test in the sandbox, use scoped access, handle idempotency and treat unknown trade outcomes safely.
 
+## OpenAI plugin package
+
+The root `plugin.json` and `mcp.json` also form a portable OpenAI plugin package for the hosted MCP server. They declare OAuth dynamic client registration, the onboarding skill, listing metadata, review test cases and the public square icon. Build the minimal upload ZIP without repository development files:
+
+```sh
+python3 scripts/build_openai_plugin_zip.py dist/openai
+```
+
+The ZIP deliberately contains no credentials. Reviewer credentials, private sign-in instructions and the required walkthrough video belong in OpenAI's secure submission dashboard, not in this repository or package.
+
 ## Optional local stdio server
 
 Most apps can connect directly to the hosted streamable HTTP endpoint above.
