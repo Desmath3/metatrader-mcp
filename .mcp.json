@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "tickwire-metatrader": {
+      "type": "http",
+      "url": "https://api.tickwire.io/mcp"
+    }
+  }
+}
