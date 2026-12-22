@@ -32,6 +32,7 @@ https://api.tickwire.io/mcp
 - [MetaTrader pre-trade hook guide](https://tickwire.io/blog/write-a-pre-trade-hook/): signed allow, deny and hold decisions for AI trading agents, with FastAPI example code.
 - [Dedicated IP for MetaTrader](https://tickwire.io/metatrader-dedicated-ip/): fixed static IPv4 egress for broker and prop-firm whitelists, with truthful reassignment and failover boundaries.
 - [Copy trading API](https://tickwire.io/copy-trading-api/): build an authorised MT4 or MT5 copier with streaming, batch orders and audit evidence.
+- [MT4 REST API](https://tickwire.io/mt4-api/) and [MT5 REST API](https://tickwire.io/mt5-api/): platform-specific order, position, history, streaming and deployment guides.
 - [Provider comparisons](https://tickwire.io/compare/): sourced, factual comparisons with other hosted MetaTrader API approaches.
 
 ## Built with Tickwire
