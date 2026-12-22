@@ -110,7 +110,9 @@ The container runs as a non-root user and expects the scoped agent key in the
 through your secret manager rather than writing the key into the `docker run`
 command line.
 
-## What an AI agent can do
+## Tools
+
+What an AI agent can do depends on the sign-in scope you choose.
 
 | Look | Trade (only with "Look and trade") |
 | --- | --- |
