@@ -31,6 +31,7 @@ https://api.tickwire.io/mcp
 - [How we built the MetaTrader API](https://dev.to/desmath3/how-we-built-a-metatrader-api-for-mt4-and-mt5-with-rest-websocket-mcp-and-ai-agents-fmd): DEV technical article covering REST, WebSocket, MCP, AI agents, idempotency, sandbox testing and dedicated static IPv4 egress.
 - [MetaTrader pre-trade hook guide](https://tickwire.io/blog/write-a-pre-trade-hook/): signed allow, deny and hold decisions for AI trading agents, with FastAPI example code.
 - [MT5 API idempotent order retry measurement](https://tickwire.io/blog/mt5-api-idempotent-order-retry-measurement/): measured public sandbox evidence for 30 same-key retries, one final position, conflict handling, honest unknown outcomes, a reproduction script, and machine-readable result JSON.
+- [MetaTrader order execution API](https://tickwire.io/metatrader-order-execution-api/): MT4 and MT5 order placement, modification, closing and reconciliation, with the [idempotency and outcomes guide](https://tickwire.io/docs/idempotency/).
 - [Dedicated IP for MetaTrader](https://tickwire.io/metatrader-dedicated-ip/): fixed static IPv4 egress for broker and prop-firm whitelists, with truthful reassignment and failover boundaries.
 - [Copy trading API](https://tickwire.io/copy-trading-api/): build an authorised MT4 or MT5 copier with streaming, batch orders and audit evidence.
 - [MT4 REST API](https://tickwire.io/mt4-api/) and [MT5 REST API](https://tickwire.io/mt5-api/): platform-specific order, position, history, streaming and deployment guides.
