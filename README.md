@@ -51,6 +51,7 @@ https://api.tickwire.io/mcp
 - [Prop firm risk per trade calculator](https://mentor.tickwire.io/prop-firm-risk-per-trade-calculator): compare daily-room and losing-streak ceilings, convert them into broker-stepped units, and estimate streak probability.
 - [Copy trading correlation calculator](https://mentor.tickwire.io/copy-trading-correlation-calculator): paste daily account results, measure pair correlation and shared loss days, and estimate effective independent accounts.
 - [Prop firm copy trading rules compared](https://mentor.tickwire.io/prop-firm-copy-trading-rules-comparison): dated MT4 and MT5 evidence from 23 firm rulebooks.
+- [Futures prop firm copy trading rules compared](https://mentor.tickwire.io/futures-prop-firm-copy-trading-rules): dated evidence across 48 futures firm rulebooks.
 
 ## Technical guides
 
