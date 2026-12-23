@@ -33,6 +33,12 @@ def test_cursor_mcp_config_uses_remote_http_without_embedded_credentials():
     assert not re.search(r"twag_[a-z0-9_-]{12,}", payload)
 
 
+def test_standard_mcp_config_matches_cursor_discovery():
+    standard = json.loads((ROOT / ".mcp.json").read_text(encoding="utf-8"))
+    cursor = json.loads((ROOT / "cursor-mcp.json").read_text(encoding="utf-8"))
+    assert standard == cursor
+
+
 def test_cursor_skill_has_required_frontmatter():
     text = (ROOT / "skills" / "tickwire-metatrader" / "SKILL.md").read_text(encoding="utf-8")
     frontmatter = text.split("---", 2)[1]
