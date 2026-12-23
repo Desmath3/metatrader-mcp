@@ -28,6 +28,7 @@ https://api.tickwire.io/mcp
 
 ## Evidence and comparisons
 
+- [MT5 API for AI trading agents](https://tickwire.io/ai-agents/): scoped OAuth or agent keys, idempotent execution, audit evidence and pre-trade controls.
 - [How we built the MetaTrader API](https://dev.to/desmath3/how-we-built-a-metatrader-api-for-mt4-and-mt5-with-rest-websocket-mcp-and-ai-agents-fmd): DEV technical article covering REST, WebSocket, MCP, AI agents, idempotency, sandbox testing and dedicated static IPv4 egress.
 - [MetaTrader pre-trade hook guide](https://tickwire.io/blog/write-a-pre-trade-hook/): signed allow, deny and hold decisions for AI trading agents, with FastAPI example code.
 - [MT5 API idempotent order retry measurement](https://tickwire.io/blog/mt5-api-idempotent-order-retry-measurement/): measured public sandbox evidence for 30 same-key retries, one final position, conflict handling, honest unknown outcomes, a reproduction script, and machine-readable result JSON.
@@ -49,6 +50,7 @@ https://api.tickwire.io/mcp
 - [Copy trading risk calculator](https://mentor.tickwire.io/copy-trading-risk-calculator): model one copied losing trade across follower accounts, pip values, equity impact, and daily or drawdown rule room.
 - [Prop firm risk per trade calculator](https://mentor.tickwire.io/prop-firm-risk-per-trade-calculator): compare daily-room and losing-streak ceilings, convert them into broker-stepped units, and estimate streak probability.
 - [Copy trading correlation calculator](https://mentor.tickwire.io/copy-trading-correlation-calculator): paste daily account results, measure pair correlation and shared loss days, and estimate effective independent accounts.
+- [Prop firm copy trading rules compared](https://mentor.tickwire.io/prop-firm-copy-trading-rules-comparison): dated MT4 and MT5 evidence from 23 firm rulebooks.
 
 ## Technical guides
 
